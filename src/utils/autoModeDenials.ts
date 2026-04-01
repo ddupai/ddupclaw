@@ -1,9 +1,11 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 /**
  * Tracks commands recently denied by the auto mode classifier.
  * Populated from useCanUseTool.ts, read from RecentDenialsTab.tsx in /permissions.
  */
 
-import { feature } from 'bun:bundle'
 
 export type AutoModeDenial = {
   toolName: string

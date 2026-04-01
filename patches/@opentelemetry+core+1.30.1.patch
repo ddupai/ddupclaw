@@ -1,0 +1,366 @@
+diff --git a/node_modules/@opentelemetry/core/build/esm/baggage/propagation/W3CBaggagePropagator.js b/node_modules/@opentelemetry/core/build/esm/baggage/propagation/W3CBaggagePropagator.js
+index 3beba8d..4ccd457 100644
+--- a/node_modules/@opentelemetry/core/build/esm/baggage/propagation/W3CBaggagePropagator.js
++++ b/node_modules/@opentelemetry/core/build/esm/baggage/propagation/W3CBaggagePropagator.js
+@@ -14,9 +14,9 @@
+  * limitations under the License.
+  */
+ import { propagation, } from '@opentelemetry/api';
+-import { isTracingSuppressed } from '../../trace/suppress-tracing';
+-import { BAGGAGE_HEADER, BAGGAGE_ITEMS_SEPARATOR, BAGGAGE_MAX_NAME_VALUE_PAIRS, BAGGAGE_MAX_PER_NAME_VALUE_PAIRS, } from '../constants';
+-import { getKeyPairs, parsePairKeyValue, serializeKeyPairs } from '../utils';
++import { isTracingSuppressed } from '../../trace/suppress-tracing.js';
++import { BAGGAGE_HEADER, BAGGAGE_ITEMS_SEPARATOR, BAGGAGE_MAX_NAME_VALUE_PAIRS, BAGGAGE_MAX_PER_NAME_VALUE_PAIRS, } from '../constants.js';
++import { getKeyPairs, parsePairKeyValue, serializeKeyPairs } from '../utils.js';
+ /**
+  * Propagates {@link Baggage} through Context format propagation.
+  *
+diff --git a/node_modules/@opentelemetry/core/build/esm/baggage/utils.js b/node_modules/@opentelemetry/core/build/esm/baggage/utils.js
+index e2c5a80..9c9746b 100644
+--- a/node_modules/@opentelemetry/core/build/esm/baggage/utils.js
++++ b/node_modules/@opentelemetry/core/build/esm/baggage/utils.js
+@@ -30,7 +30,7 @@ var __read = (this && this.__read) || function (o, n) {
+  * limitations under the License.
+  */
+ import { baggageEntryMetadataFromString, } from '@opentelemetry/api';
+-import { BAGGAGE_ITEMS_SEPARATOR, BAGGAGE_PROPERTIES_SEPARATOR, BAGGAGE_KEY_PAIR_SEPARATOR, BAGGAGE_MAX_TOTAL_LENGTH, } from './constants';
++import { BAGGAGE_ITEMS_SEPARATOR, BAGGAGE_PROPERTIES_SEPARATOR, BAGGAGE_KEY_PAIR_SEPARATOR, BAGGAGE_MAX_TOTAL_LENGTH, } from './constants.js';
+ export function serializeKeyPairs(keyPairs) {
+     return keyPairs.reduce(function (hValue, current) {
+         var value = "" + hValue + (hValue !== '' ? BAGGAGE_ITEMS_SEPARATOR : '') + current;
+diff --git a/node_modules/@opentelemetry/core/build/esm/common/global-error-handler.js b/node_modules/@opentelemetry/core/build/esm/common/global-error-handler.js
+index ecce00c..bbb668d 100644
+--- a/node_modules/@opentelemetry/core/build/esm/common/global-error-handler.js
++++ b/node_modules/@opentelemetry/core/build/esm/common/global-error-handler.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { loggingErrorHandler } from './logging-error-handler';
++import { loggingErrorHandler } from './logging-error-handler.js';
+ /** The global error handler delegate */
+ var delegateHandler = loggingErrorHandler();
+ /**
+diff --git a/node_modules/@opentelemetry/core/build/esm/common/time.js b/node_modules/@opentelemetry/core/build/esm/common/time.js
+index 8dc7244..359c6b8 100644
+--- a/node_modules/@opentelemetry/core/build/esm/common/time.js
++++ b/node_modules/@opentelemetry/core/build/esm/common/time.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { otperformance as performance } from '../platform';
++import { otperformance as performance } from '../platform/index.js';
+ var NANOSECOND_DIGITS = 9;
+ var NANOSECOND_DIGITS_IN_MILLIS = 6;
+ var MILLISECONDS_TO_NANOSECONDS = Math.pow(10, NANOSECOND_DIGITS_IN_MILLIS);
+diff --git a/node_modules/@opentelemetry/core/build/esm/index.js b/node_modules/@opentelemetry/core/build/esm/index.js
+index c0f83f5..7120d3d 100644
+--- a/node_modules/@opentelemetry/core/build/esm/index.js
++++ b/node_modules/@opentelemetry/core/build/esm/index.js
+@@ -13,40 +13,40 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { W3CBaggagePropagator } from './baggage/propagation/W3CBaggagePropagator';
+-export { AnchoredClock } from './common/anchored-clock';
+-export { isAttributeKey, isAttributeValue, sanitizeAttributes, } from './common/attributes';
+-export { globalErrorHandler, setGlobalErrorHandler, } from './common/global-error-handler';
+-export { loggingErrorHandler } from './common/logging-error-handler';
+-export { addHrTimes, getTimeOrigin, hrTime, hrTimeDuration, hrTimeToMicroseconds, hrTimeToMilliseconds, hrTimeToNanoseconds, hrTimeToTimeStamp, isTimeInput, isTimeInputHrTime, millisToHrTime, timeInputToHrTime, } from './common/time';
+-export { hexToBinary } from './common/hex-to-binary';
+-export { ExportResultCode } from './ExportResult';
+-import { getKeyPairs, serializeKeyPairs, parseKeyPairsIntoRecord, parsePairKeyValue, } from './baggage/utils';
++export { W3CBaggagePropagator } from './baggage/propagation/W3CBaggagePropagator.js';
++export { AnchoredClock } from './common/anchored-clock.js';
++export { isAttributeKey, isAttributeValue, sanitizeAttributes, } from './common/attributes.js';
++export { globalErrorHandler, setGlobalErrorHandler, } from './common/global-error-handler.js';
++export { loggingErrorHandler } from './common/logging-error-handler.js';
++export { addHrTimes, getTimeOrigin, hrTime, hrTimeDuration, hrTimeToMicroseconds, hrTimeToMilliseconds, hrTimeToNanoseconds, hrTimeToTimeStamp, isTimeInput, isTimeInputHrTime, millisToHrTime, timeInputToHrTime, } from './common/time.js';
++export { hexToBinary } from './common/hex-to-binary.js';
++export { ExportResultCode } from './ExportResult.js';
++import { getKeyPairs, serializeKeyPairs, parseKeyPairsIntoRecord, parsePairKeyValue, } from './baggage/utils.js';
+ export var baggageUtils = {
+     getKeyPairs: getKeyPairs,
+     serializeKeyPairs: serializeKeyPairs,
+     parseKeyPairsIntoRecord: parseKeyPairsIntoRecord,
+     parsePairKeyValue: parsePairKeyValue,
+ };
+-export { RandomIdGenerator, SDK_INFO, _globalThis, getEnv, getEnvWithoutDefaults, hexToBase64, otperformance, unrefTimer, } from './platform';
+-export { CompositePropagator, } from './propagation/composite';
+-export { TRACE_PARENT_HEADER, TRACE_STATE_HEADER, W3CTraceContextPropagator, parseTraceParent, } from './trace/W3CTraceContextPropagator';
+-export { RPCType, deleteRPCMetadata, getRPCMetadata, setRPCMetadata, } from './trace/rpc-metadata';
+-export { AlwaysOffSampler } from './trace/sampler/AlwaysOffSampler';
+-export { AlwaysOnSampler } from './trace/sampler/AlwaysOnSampler';
+-export { ParentBasedSampler } from './trace/sampler/ParentBasedSampler';
+-export { TraceIdRatioBasedSampler } from './trace/sampler/TraceIdRatioBasedSampler';
+-export { isTracingSuppressed, suppressTracing, unsuppressTracing, } from './trace/suppress-tracing';
+-export { TraceState } from './trace/TraceState';
+-export { DEFAULT_ATTRIBUTE_COUNT_LIMIT, DEFAULT_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ENVIRONMENT, DEFAULT_SPAN_ATTRIBUTE_PER_EVENT_COUNT_LIMIT, DEFAULT_SPAN_ATTRIBUTE_PER_LINK_COUNT_LIMIT, parseEnvironment, } from './utils/environment';
+-export { merge } from './utils/merge';
+-export { TracesSamplerValues } from './utils/sampling';
+-export { TimeoutError, callWithTimeout } from './utils/timeout';
+-export { isUrlIgnored, urlMatches } from './utils/url';
+-export { isWrapped } from './utils/wrap';
+-export { BindOnceFuture } from './utils/callback';
+-export { VERSION } from './version';
+-import { _export } from './internal/exporter';
++export { RandomIdGenerator, SDK_INFO, _globalThis, getEnv, getEnvWithoutDefaults, hexToBase64, otperformance, unrefTimer, } from './platform/index.js';
++export { CompositePropagator, } from './propagation/composite.js';
++export { TRACE_PARENT_HEADER, TRACE_STATE_HEADER, W3CTraceContextPropagator, parseTraceParent, } from './trace/W3CTraceContextPropagator.js';
++export { RPCType, deleteRPCMetadata, getRPCMetadata, setRPCMetadata, } from './trace/rpc-metadata.js';
++export { AlwaysOffSampler } from './trace/sampler/AlwaysOffSampler.js';
++export { AlwaysOnSampler } from './trace/sampler/AlwaysOnSampler.js';
++export { ParentBasedSampler } from './trace/sampler/ParentBasedSampler.js';
++export { TraceIdRatioBasedSampler } from './trace/sampler/TraceIdRatioBasedSampler.js';
++export { isTracingSuppressed, suppressTracing, unsuppressTracing, } from './trace/suppress-tracing.js';
++export { TraceState } from './trace/TraceState.js';
++export { DEFAULT_ATTRIBUTE_COUNT_LIMIT, DEFAULT_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ENVIRONMENT, DEFAULT_SPAN_ATTRIBUTE_PER_EVENT_COUNT_LIMIT, DEFAULT_SPAN_ATTRIBUTE_PER_LINK_COUNT_LIMIT, parseEnvironment, } from './utils/environment.js';
++export { merge } from './utils/merge.js';
++export { TracesSamplerValues } from './utils/sampling.js';
++export { TimeoutError, callWithTimeout } from './utils/timeout.js';
++export { isUrlIgnored, urlMatches } from './utils/url.js';
++export { isWrapped } from './utils/wrap.js';
++export { BindOnceFuture } from './utils/callback.js';
++export { VERSION } from './version.js';
++import { _export } from './internal/exporter.js';
+ export var internal = {
+     _export: _export,
+ };
+diff --git a/node_modules/@opentelemetry/core/build/esm/internal/exporter.js b/node_modules/@opentelemetry/core/build/esm/internal/exporter.js
+index 98e82ec..cd6251f 100644
+--- a/node_modules/@opentelemetry/core/build/esm/internal/exporter.js
++++ b/node_modules/@opentelemetry/core/build/esm/internal/exporter.js
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ import { context } from '@opentelemetry/api';
+-import { suppressTracing } from '../trace/suppress-tracing';
++import { suppressTracing } from '../trace/suppress-tracing.js';
+ /**
+  * @internal
+  * Shared functionality used by Exporters while exporting data, including suppression of Traces.
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/browser/environment.js b/node_modules/@opentelemetry/core/build/esm/platform/browser/environment.js
+index 0d212c2..e54524d 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/browser/environment.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/browser/environment.js
+@@ -13,8 +13,8 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { DEFAULT_ENVIRONMENT, parseEnvironment, } from '../../utils/environment';
+-import { _globalThis } from './globalThis';
++import { DEFAULT_ENVIRONMENT, parseEnvironment, } from '../../utils/environment.js';
++import { _globalThis } from './globalThis.js';
+ /**
+  * Gets the environment variables
+  */
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/browser/hex-to-base64.js b/node_modules/@opentelemetry/core/build/esm/platform/browser/hex-to-base64.js
+index 4a0f5f8..1c37b32 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/browser/hex-to-base64.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/browser/hex-to-base64.js
+@@ -38,7 +38,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+     }
+     return to.concat(ar || Array.prototype.slice.call(from));
+ };
+-import { hexToBinary } from '../../common/hex-to-binary';
++import { hexToBinary } from '../../common/hex-to-binary.js';
+ export function hexToBase64(hexStr) {
+     return btoa(String.fromCharCode.apply(String, __spreadArray([], __read(hexToBinary(hexStr)), false)));
+ }
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/browser/index.js b/node_modules/@opentelemetry/core/build/esm/platform/browser/index.js
+index 34a2c37..6eeea66 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/browser/index.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/browser/index.js
+@@ -13,11 +13,11 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { getEnvWithoutDefaults, getEnv } from './environment';
+-export { _globalThis } from './globalThis';
+-export { hexToBase64 } from './hex-to-base64';
+-export { RandomIdGenerator } from './RandomIdGenerator';
+-export { otperformance } from './performance';
+-export { SDK_INFO } from './sdk-info';
+-export { unrefTimer } from './timer-util';
++export { getEnvWithoutDefaults, getEnv } from './environment.js';
++export { _globalThis } from './globalThis.js';
++export { hexToBase64 } from './hex-to-base64.js';
++export { RandomIdGenerator } from './RandomIdGenerator.js';
++export { otperformance } from './performance.js';
++export { SDK_INFO } from './sdk-info.js';
++export { unrefTimer } from './timer-util.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/browser/sdk-info.js b/node_modules/@opentelemetry/core/build/esm/platform/browser/sdk-info.js
+index 4a1132e..ff7d3f6 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/browser/sdk-info.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/browser/sdk-info.js
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ var _a;
+-import { VERSION } from '../../version';
++import { VERSION } from '../../version.js';
+ import { SEMRESATTRS_TELEMETRY_SDK_NAME, SEMRESATTRS_PROCESS_RUNTIME_NAME, SEMRESATTRS_TELEMETRY_SDK_LANGUAGE, TELEMETRYSDKLANGUAGEVALUES_WEBJS, SEMRESATTRS_TELEMETRY_SDK_VERSION, } from '@opentelemetry/semantic-conventions';
+ /** Constants describing the SDK in use */
+ export var SDK_INFO = (_a = {},
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/index.js b/node_modules/@opentelemetry/core/build/esm/platform/index.js
+index 40c8d7b..123974f 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/index.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { RandomIdGenerator, SDK_INFO, _globalThis, getEnv, getEnvWithoutDefaults, hexToBase64, otperformance, unrefTimer, } from './node';
++export { RandomIdGenerator, SDK_INFO, _globalThis, getEnv, getEnvWithoutDefaults, hexToBase64, otperformance, unrefTimer, } from './node/index.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/node/environment.js b/node_modules/@opentelemetry/core/build/esm/platform/node/environment.js
+index f74823c..81ec54a 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/node/environment.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/node/environment.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { DEFAULT_ENVIRONMENT, parseEnvironment, } from '../../utils/environment';
++import { DEFAULT_ENVIRONMENT, parseEnvironment, } from '../../utils/environment.js';
+ /**
+  * Gets the environment variables
+  */
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/node/hex-to-base64.js b/node_modules/@opentelemetry/core/build/esm/platform/node/hex-to-base64.js
+index 5ccac1d..82e11a0 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/node/hex-to-base64.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/node/hex-to-base64.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { hexToBinary } from '../../common/hex-to-binary';
++import { hexToBinary } from '../../common/hex-to-binary.js';
+ export function hexToBase64(hexStr) {
+     return Buffer.from(hexToBinary(hexStr)).toString('base64');
+ }
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/node/index.js b/node_modules/@opentelemetry/core/build/esm/platform/node/index.js
+index 34a2c37..6eeea66 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/node/index.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/node/index.js
+@@ -13,11 +13,11 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { getEnvWithoutDefaults, getEnv } from './environment';
+-export { _globalThis } from './globalThis';
+-export { hexToBase64 } from './hex-to-base64';
+-export { RandomIdGenerator } from './RandomIdGenerator';
+-export { otperformance } from './performance';
+-export { SDK_INFO } from './sdk-info';
+-export { unrefTimer } from './timer-util';
++export { getEnvWithoutDefaults, getEnv } from './environment.js';
++export { _globalThis } from './globalThis.js';
++export { hexToBase64 } from './hex-to-base64.js';
++export { RandomIdGenerator } from './RandomIdGenerator.js';
++export { otperformance } from './performance.js';
++export { SDK_INFO } from './sdk-info.js';
++export { unrefTimer } from './timer-util.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/core/build/esm/platform/node/sdk-info.js b/node_modules/@opentelemetry/core/build/esm/platform/node/sdk-info.js
+index a2b5921..99b4b3e 100644
+--- a/node_modules/@opentelemetry/core/build/esm/platform/node/sdk-info.js
++++ b/node_modules/@opentelemetry/core/build/esm/platform/node/sdk-info.js
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ var _a;
+-import { VERSION } from '../../version';
++import { VERSION } from '../../version.js';
+ import { SEMRESATTRS_TELEMETRY_SDK_NAME, SEMRESATTRS_PROCESS_RUNTIME_NAME, SEMRESATTRS_TELEMETRY_SDK_LANGUAGE, TELEMETRYSDKLANGUAGEVALUES_NODEJS, SEMRESATTRS_TELEMETRY_SDK_VERSION, } from '@opentelemetry/semantic-conventions';
+ /** Constants describing the SDK in use */
+ export var SDK_INFO = (_a = {},
+diff --git a/node_modules/@opentelemetry/core/build/esm/trace/TraceState.js b/node_modules/@opentelemetry/core/build/esm/trace/TraceState.js
+index 8c39d39..f0cc3bd 100644
+--- a/node_modules/@opentelemetry/core/build/esm/trace/TraceState.js
++++ b/node_modules/@opentelemetry/core/build/esm/trace/TraceState.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { validateKey, validateValue } from '../internal/validators';
++import { validateKey, validateValue } from '../internal/validators.js';
+ var MAX_TRACE_STATE_ITEMS = 32;
+ var MAX_TRACE_STATE_LEN = 512;
+ var LIST_MEMBERS_SEPARATOR = ',';
+diff --git a/node_modules/@opentelemetry/core/build/esm/trace/W3CTraceContextPropagator.js b/node_modules/@opentelemetry/core/build/esm/trace/W3CTraceContextPropagator.js
+index 49dde93..df0e6ab 100644
+--- a/node_modules/@opentelemetry/core/build/esm/trace/W3CTraceContextPropagator.js
++++ b/node_modules/@opentelemetry/core/build/esm/trace/W3CTraceContextPropagator.js
+@@ -14,8 +14,8 @@
+  * limitations under the License.
+  */
+ import { isSpanContextValid, trace, TraceFlags, } from '@opentelemetry/api';
+-import { isTracingSuppressed } from './suppress-tracing';
+-import { TraceState } from './TraceState';
++import { isTracingSuppressed } from './suppress-tracing.js';
++import { TraceState } from './TraceState.js';
+ export var TRACE_PARENT_HEADER = 'traceparent';
+ export var TRACE_STATE_HEADER = 'tracestate';
+ var VERSION = '00';
+diff --git a/node_modules/@opentelemetry/core/build/esm/trace/sampler/ParentBasedSampler.js b/node_modules/@opentelemetry/core/build/esm/trace/sampler/ParentBasedSampler.js
+index ed1016b..3cf312f 100644
+--- a/node_modules/@opentelemetry/core/build/esm/trace/sampler/ParentBasedSampler.js
++++ b/node_modules/@opentelemetry/core/build/esm/trace/sampler/ParentBasedSampler.js
+@@ -14,9 +14,9 @@
+  * limitations under the License.
+  */
+ import { isSpanContextValid, TraceFlags, trace, } from '@opentelemetry/api';
+-import { globalErrorHandler } from '../../common/global-error-handler';
+-import { AlwaysOffSampler } from './AlwaysOffSampler';
+-import { AlwaysOnSampler } from './AlwaysOnSampler';
++import { globalErrorHandler } from '../../common/global-error-handler.js';
++import { AlwaysOffSampler } from './AlwaysOffSampler.js';
++import { AlwaysOnSampler } from './AlwaysOnSampler.js';
+ /**
+  * @deprecated Use the one defined in @opentelemetry/sdk-trace-base instead.
+  * A composite sampler that either respects the parent span's sampling decision
+diff --git a/node_modules/@opentelemetry/core/build/esm/utils/callback.js b/node_modules/@opentelemetry/core/build/esm/utils/callback.js
+index 794d99c..e915b8e 100644
+--- a/node_modules/@opentelemetry/core/build/esm/utils/callback.js
++++ b/node_modules/@opentelemetry/core/build/esm/utils/callback.js
+@@ -38,7 +38,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+     }
+     return to.concat(ar || Array.prototype.slice.call(from));
+ };
+-import { Deferred } from './promise';
++import { Deferred } from './promise.js';
+ /**
+  * Bind the callback and only invoke the callback once regardless how many times `BindOnceFuture.call` is invoked.
+  */
+diff --git a/node_modules/@opentelemetry/core/build/esm/utils/environment.js b/node_modules/@opentelemetry/core/build/esm/utils/environment.js
+index f6a0820..ee45d45 100644
+--- a/node_modules/@opentelemetry/core/build/esm/utils/environment.js
++++ b/node_modules/@opentelemetry/core/build/esm/utils/environment.js
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ import { DiagLogLevel } from '@opentelemetry/api';
+-import { TracesSamplerValues } from './sampling';
++import { TracesSamplerValues } from './sampling.js';
+ var DEFAULT_LIST_SEPARATOR = ',';
+ /**
+  * Environment interface to define all names
+diff --git a/node_modules/@opentelemetry/core/build/esm/utils/merge.js b/node_modules/@opentelemetry/core/build/esm/utils/merge.js
+index b25db9f..38abf4a 100644
+--- a/node_modules/@opentelemetry/core/build/esm/utils/merge.js
++++ b/node_modules/@opentelemetry/core/build/esm/utils/merge.js
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ /* eslint-disable @typescript-eslint/no-explicit-any */
+-import { isPlainObject } from './lodash.merge';
++import { isPlainObject } from './lodash.merge.js';
+ var MAX_LEVEL = 20;
+ /**
+  * Merges objects together

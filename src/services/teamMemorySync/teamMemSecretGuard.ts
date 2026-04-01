@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 
 /**
  * Check if a file write/edit to a team memory path contains secrets.

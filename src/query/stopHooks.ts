@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { getShortcutDisplay } from '../keybindings/shortcutFormat.js'
 import { isExtractModeActive } from '../memdir/paths.js'
 import {

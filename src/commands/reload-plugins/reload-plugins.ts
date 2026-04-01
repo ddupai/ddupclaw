@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { getIsRemoteMode } from '../../bootstrap/state.js'
 import { redownloadUserSettings } from '../../services/settingsSync/index.js'
 import type { LocalCommandCall } from '../../types/command.js'

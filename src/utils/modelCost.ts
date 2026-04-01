@@ -129,14 +129,15 @@ export const MODEL_COSTS: Record<ModelShortName, ModelCosts> = {
  * Calculates the USD cost based on token usage and model cost configuration
  */
 function tokensToUSDCost(modelCosts: ModelCosts, usage: Usage): number {
+  if (!usage) return 0
   return (
-    (usage.input_tokens / 1_000_000) * modelCosts.inputTokens +
-    (usage.output_tokens / 1_000_000) * modelCosts.outputTokens +
+    ((usage.input_tokens ?? 0) / 1_000_000) * modelCosts.inputTokens +
+    ((usage.output_tokens ?? 0) / 1_000_000) * modelCosts.outputTokens +
     ((usage.cache_read_input_tokens ?? 0) / 1_000_000) *
       modelCosts.promptCacheReadTokens +
     ((usage.cache_creation_input_tokens ?? 0) / 1_000_000) *
       modelCosts.promptCacheWriteTokens +
-    (usage.server_tool_use?.web_search_requests ?? 0) *
+    ((usage.server_tool_use?.web_search_requests ?? 0)) *
       modelCosts.webSearchRequests
   )
 }
@@ -148,7 +149,7 @@ export function getModelCosts(model: string, usage: Usage): ModelCosts {
   if (
     shortName === firstPartyNameToCanonical(CLAUDE_OPUS_4_6_CONFIG.firstParty)
   ) {
-    const isFastMode = usage.speed === 'fast'
+    const isFastMode = usage?.speed === 'fast'
     return getOpus46CostTier(isFastMode)
   }
 

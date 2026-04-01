@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import type { Message } from '../types/message.js'
 import type { Attachment } from '../utils/attachments.js'
 import { getGlobalConfig } from '../utils/config.js'

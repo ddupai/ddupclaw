@@ -1,0 +1,131 @@
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/Logger.js b/node_modules/@opentelemetry/sdk-logs/build/esm/Logger.js
+index b702bbf..476b99a 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/Logger.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/Logger.js
+@@ -25,7 +25,7 @@ var __assign = (this && this.__assign) || function () {
+     return __assign.apply(this, arguments);
+ };
+ import { context } from '@opentelemetry/api';
+-import { LogRecord } from './LogRecord';
++import { LogRecord } from './LogRecord.js';
+ var Logger = /** @class */ (function () {
+     function Logger(instrumentationScope, _sharedState) {
+         this.instrumentationScope = instrumentationScope;
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/LoggerProvider.js b/node_modules/@opentelemetry/sdk-logs/build/esm/LoggerProvider.js
+index acf7a50..5f39956 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/LoggerProvider.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/LoggerProvider.js
+@@ -17,10 +17,10 @@ import { diag } from '@opentelemetry/api';
+ import { NOOP_LOGGER } from '@opentelemetry/api-logs';
+ import { Resource } from '@opentelemetry/resources';
+ import { BindOnceFuture, merge } from '@opentelemetry/core';
+-import { Logger } from './Logger';
+-import { loadDefaultConfig, reconfigureLimits } from './config';
+-import { MultiLogRecordProcessor } from './MultiLogRecordProcessor';
+-import { LoggerProviderSharedState } from './internal/LoggerProviderSharedState';
++import { Logger } from './Logger.js';
++import { loadDefaultConfig, reconfigureLimits } from './config.js';
++import { MultiLogRecordProcessor } from './MultiLogRecordProcessor.js';
++import { LoggerProviderSharedState } from './internal/LoggerProviderSharedState.js';
+ export var DEFAULT_LOGGER_NAME = 'unknown';
+ function prepareResource(mergeWithDefaults, providedResource) {
+     var resource = providedResource !== null && providedResource !== void 0 ? providedResource : Resource.empty();
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/index.js b/node_modules/@opentelemetry/sdk-logs/build/esm/index.js
+index 53c5e71..d3377eb 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/index.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/index.js
+@@ -13,11 +13,11 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { LoggerProvider } from './LoggerProvider';
+-export { LogRecord } from './LogRecord';
+-export { NoopLogRecordProcessor } from './export/NoopLogRecordProcessor';
+-export { ConsoleLogRecordExporter } from './export/ConsoleLogRecordExporter';
+-export { SimpleLogRecordProcessor } from './export/SimpleLogRecordProcessor';
+-export { InMemoryLogRecordExporter } from './export/InMemoryLogRecordExporter';
+-export { BatchLogRecordProcessor } from './platform';
++export { LoggerProvider } from './LoggerProvider.js';
++export { LogRecord } from './LogRecord.js';
++export { NoopLogRecordProcessor } from './export/NoopLogRecordProcessor.js';
++export { ConsoleLogRecordExporter } from './export/ConsoleLogRecordExporter.js';
++export { SimpleLogRecordProcessor } from './export/SimpleLogRecordProcessor.js';
++export { InMemoryLogRecordExporter } from './export/InMemoryLogRecordExporter.js';
++export { BatchLogRecordProcessor } from './platform/index.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/internal/LoggerProviderSharedState.js b/node_modules/@opentelemetry/sdk-logs/build/esm/internal/LoggerProviderSharedState.js
+index f23bf70..1329ef6 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/internal/LoggerProviderSharedState.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/internal/LoggerProviderSharedState.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { NoopLogRecordProcessor } from '../export/NoopLogRecordProcessor';
++import { NoopLogRecordProcessor } from '../export/NoopLogRecordProcessor.js';
+ var LoggerProviderSharedState = /** @class */ (function () {
+     function LoggerProviderSharedState(resource, forceFlushTimeoutMillis, logRecordLimits) {
+         this.resource = resource;
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/browser/export/BatchLogRecordProcessor.js b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/browser/export/BatchLogRecordProcessor.js
+index 725f59f..df5c0b7 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/browser/export/BatchLogRecordProcessor.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/browser/export/BatchLogRecordProcessor.js
+@@ -28,7 +28,7 @@ var __extends = (this && this.__extends) || (function () {
+         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+     };
+ })();
+-import { BatchLogRecordProcessorBase } from '../../../export/BatchLogRecordProcessorBase';
++import { BatchLogRecordProcessorBase } from '../../../export/BatchLogRecordProcessorBase.js';
+ var BatchLogRecordProcessor = /** @class */ (function (_super) {
+     __extends(BatchLogRecordProcessor, _super);
+     function BatchLogRecordProcessor(exporter, config) {
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/browser/index.js b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/browser/index.js
+index fd32d91..7fc64fe 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/browser/index.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/browser/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { BatchLogRecordProcessor } from './export/BatchLogRecordProcessor';
++export { BatchLogRecordProcessor } from './export/BatchLogRecordProcessor.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/index.js b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/index.js
+index dcdcbbb..3718da2 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/index.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { BatchLogRecordProcessor } from './node';
++export { BatchLogRecordProcessor } from './node/index.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/node/export/BatchLogRecordProcessor.js b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/node/export/BatchLogRecordProcessor.js
+index c6dfb0f..f689174 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/node/export/BatchLogRecordProcessor.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/node/export/BatchLogRecordProcessor.js
+@@ -28,7 +28,7 @@ var __extends = (this && this.__extends) || (function () {
+         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+     };
+ })();
+-import { BatchLogRecordProcessorBase } from '../../../export/BatchLogRecordProcessorBase';
++import { BatchLogRecordProcessorBase } from '../../../export/BatchLogRecordProcessorBase.js';
+ var BatchLogRecordProcessor = /** @class */ (function (_super) {
+     __extends(BatchLogRecordProcessor, _super);
+     function BatchLogRecordProcessor() {
+diff --git a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/node/index.js b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/node/index.js
+index fd32d91..7fc64fe 100644
+--- a/node_modules/@opentelemetry/sdk-logs/build/esm/platform/node/index.js
++++ b/node_modules/@opentelemetry/sdk-logs/build/esm/platform/node/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { BatchLogRecordProcessor } from './export/BatchLogRecordProcessor';
++export { BatchLogRecordProcessor } from './export/BatchLogRecordProcessor.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file

@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle';
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { stat } from 'fs/promises';
 import { OUTPUT_FILE_TAG, STATUS_TAG, SUMMARY_TAG, TASK_ID_TAG, TASK_NOTIFICATION_TAG, TOOL_USE_ID_TAG } from '../../constants/xml.js';
 import { abortSpeculation } from '../../services/PromptSuggestion/speculation.js';

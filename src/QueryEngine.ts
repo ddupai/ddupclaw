@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import type { ContentBlockParam } from '@anthropic-ai/sdk/resources/messages.mjs'
 import { randomUUID } from 'crypto'
 import last from 'lodash-es/last.js'
@@ -1122,7 +1124,31 @@ export class QueryEngine {
     let isApiError = false
 
     if (result.type === 'assistant') {
-      const lastContent = last(result.message.content)
+      let lastContent = last(result.message.content)
+      // When interleaved thinking is active (or when a third-party provider
+      // like OpenRouter sends thinking blocks AFTER the text block), the last
+      // assistant message in messages[] may be a thinking/redacted_thinking
+      // block rather than the text block we want for the result. Back-scan
+      // within the current turn (messages after the last user message) to
+      // find the most recent text-type assistant message.
+      if (
+        lastContent?.type === 'thinking' ||
+        lastContent?.type === 'redacted_thinking'
+      ) {
+        const lastUserIdx = messages.findLastIndex(m => m.type === 'user')
+        const turnMessages =
+          lastUserIdx === -1 ? messages : messages.slice(lastUserIdx + 1)
+        const textMsg = [...turnMessages]
+          .reverse()
+          .find(
+            m =>
+              m.type === 'assistant' &&
+              last(m.message.content)?.type === 'text',
+          )
+        if (textMsg?.type === 'assistant') {
+          lastContent = last(textMsg.message.content)
+        }
+      }
       if (
         lastContent?.type === 'text' &&
         !SYNTHETIC_MESSAGES.has(lastContent.text)

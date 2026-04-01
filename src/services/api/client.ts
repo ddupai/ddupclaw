@@ -296,9 +296,39 @@ export async function getAnthropicClient({
     // we have always been lying about the return type - this doesn't support batching or models
     return new AnthropicVertex(vertexArgs) as unknown as Anthropic
   }
+  if (isEnvTruthy(process.env.CLAUDE_CODE_USE_OLLAMA)) {
+    const { createOllamaFetch, OLLAMA_BASE_URL } = await import('./ollamaAdapter.js')
+    const ollamaBaseUrl = OLLAMA_BASE_URL
+    return new Anthropic({
+      baseURL: ollamaBaseUrl,
+      // Ollama doesn't require a real API key; use a placeholder so the SDK doesn't throw
+      apiKey: process.env.ANTHROPIC_API_KEY || 'ollama',
+      defaultHeaders,
+      maxRetries: 0,
+      timeout: parseInt(process.env.API_TIMEOUT_MS || String(600 * 1000), 10),
+      dangerouslyAllowBrowser: true,
+      fetch: createOllamaFetch(ollamaBaseUrl),
+    })
+  }
+
+  let customBaseUrl = process.env.ANTHROPIC_BASE_URL;
+  if (customBaseUrl) {
+    // Strip only the trailing /v1 (or /v1/) so the SDK can append /v1/messages
+    // correctly. Previously this also stripped /api/v1 entirely, which broke
+    // providers like OpenRouter whose base URL is https://openrouter.ai/api/v1 —
+    // stripping /api/v1 left https://openrouter.ai and the SDK then called
+    // https://openrouter.ai/v1/messages instead of the correct
+    // https://openrouter.ai/api/v1/messages.
+    if (customBaseUrl.endsWith('/v1/')) {
+      customBaseUrl = customBaseUrl.slice(0, -4);
+    } else if (customBaseUrl.endsWith('/v1')) {
+      customBaseUrl = customBaseUrl.slice(0, -3);
+    }
+  }
 
   // Determine authentication method based on available tokens
   const clientConfig: ConstructorParameters<typeof Anthropic>[0] = {
+    ...(customBaseUrl ? { baseURL: customBaseUrl } : {}),
     apiKey: isClaudeAISubscriber() ? null : apiKey || getAnthropicApiKey(),
     authToken: isClaudeAISubscriber()
       ? getClaudeAIOAuthTokens()?.accessToken

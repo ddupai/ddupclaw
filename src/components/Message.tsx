@@ -1,5 +1,7 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { c as _c } from "react/compiler-runtime";
-import { feature } from 'bun:bundle';
 import type { BetaContentBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages.mjs';
 import type { ImageBlockParam, TextBlockParam, ThinkingBlockParam, ToolResultBlockParam, ToolUseBlockParam } from '@anthropic-ai/sdk/resources/index.mjs';
 import * as React from 'react';

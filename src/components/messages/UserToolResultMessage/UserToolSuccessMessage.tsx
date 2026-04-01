@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle';
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import figures from 'figures';
 import * as React from 'react';
 import { SentryErrorBoundary } from 'src/components/SentryErrorBoundary.js';

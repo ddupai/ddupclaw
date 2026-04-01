@@ -1,0 +1,588 @@
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/InstrumentDescriptor.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/InstrumentDescriptor.js
+index e8baaf7..ad504ab 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/InstrumentDescriptor.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/InstrumentDescriptor.js
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ import { ValueType, diag } from '@opentelemetry/api';
+-import { equalsCaseInsensitive } from './utils';
++import { equalsCaseInsensitive } from './utils.js';
+ /**
+  * Supported types of metric instruments.
+  */
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/Meter.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/Meter.js
+index 55a27ee..49bc3c3 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/Meter.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/Meter.js
+@@ -13,8 +13,8 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { createInstrumentDescriptor, InstrumentType, } from './InstrumentDescriptor';
+-import { CounterInstrument, GaugeInstrument, HistogramInstrument, ObservableCounterInstrument, ObservableGaugeInstrument, ObservableUpDownCounterInstrument, UpDownCounterInstrument, } from './Instruments';
++import { createInstrumentDescriptor, InstrumentType, } from './InstrumentDescriptor.js';
++import { CounterInstrument, GaugeInstrument, HistogramInstrument, ObservableCounterInstrument, ObservableGaugeInstrument, ObservableUpDownCounterInstrument, UpDownCounterInstrument, } from './Instruments.js';
+ /**
+  * This class implements the {@link IMeter} interface.
+  */
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/MeterProvider.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/MeterProvider.js
+index 08c315a..b802046 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/MeterProvider.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/MeterProvider.js
+@@ -62,8 +62,8 @@ var __values = (this && this.__values) || function(o) {
+ };
+ import { diag, createNoopMeter, } from '@opentelemetry/api';
+ import { Resource } from '@opentelemetry/resources';
+-import { MeterProviderSharedState } from './state/MeterProviderSharedState';
+-import { MetricCollector } from './state/MetricCollector';
++import { MeterProviderSharedState } from './state/MeterProviderSharedState.js';
++import { MetricCollector } from './state/MetricCollector.js';
+ /**
+  * @param mergeWithDefaults
+  * @param providedResource
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/ObservableResult.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/ObservableResult.js
+index 2fb145b..7ee837b 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/ObservableResult.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/ObservableResult.js
+@@ -14,8 +14,8 @@
+  * limitations under the License.
+  */
+ import { diag, ValueType, } from '@opentelemetry/api';
+-import { AttributeHashMap } from './state/HashMap';
+-import { isObservableInstrument } from './Instruments';
++import { AttributeHashMap } from './state/HashMap.js';
++import { isObservableInstrument } from './Instruments.js';
+ /**
+  * The class implements {@link ObservableResult} interface.
+  */
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Drop.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Drop.js
+index 0671d7d..01f530f 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Drop.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Drop.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { AggregatorKind } from './types';
++import { AggregatorKind } from './types.js';
+ /** Basic aggregator for None which keeps no recorded value. */
+ var DropAggregator = /** @class */ (function () {
+     function DropAggregator() {
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/ExponentialHistogram.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/ExponentialHistogram.js
+index a58e8f7..69557c9 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/ExponentialHistogram.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/ExponentialHistogram.js
+@@ -29,13 +29,13 @@ var __read = (this && this.__read) || function (o, n) {
+     }
+     return ar;
+ };
+-import { AggregatorKind, } from './types';
+-import { DataPointType, } from '../export/MetricData';
++import { AggregatorKind, } from './types.js';
++import { DataPointType, } from '../export/MetricData.js';
+ import { diag } from '@opentelemetry/api';
+-import { InstrumentType } from '../InstrumentDescriptor';
+-import { Buckets } from './exponential-histogram/Buckets';
+-import { getMapping } from './exponential-histogram/mapping/getMapping';
+-import { nextGreaterSquare } from './exponential-histogram/util';
++import { InstrumentType } from '../InstrumentDescriptor.js';
++import { Buckets } from './exponential-histogram/Buckets.js';
++import { getMapping } from './exponential-histogram/mapping/getMapping.js';
++import { nextGreaterSquare } from './exponential-histogram/util.js';
+ // HighLow is a utility class used for computing a common scale for
+ // two exponential histogram accumulations
+ var HighLow = /** @class */ (function () {
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Histogram.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Histogram.js
+index 721fae7..245cd9f 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Histogram.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Histogram.js
+@@ -29,10 +29,10 @@ var __read = (this && this.__read) || function (o, n) {
+     }
+     return ar;
+ };
+-import { AggregatorKind, } from './types';
+-import { DataPointType, } from '../export/MetricData';
+-import { InstrumentType } from '../InstrumentDescriptor';
+-import { binarySearchUB } from '../utils';
++import { AggregatorKind, } from './types.js';
++import { DataPointType, } from '../export/MetricData.js';
++import { InstrumentType } from '../InstrumentDescriptor.js';
++import { binarySearchUB } from '../utils.js';
+ function createNewEmptyCheckpoint(boundaries) {
+     var counts = boundaries.map(function () { return 0; });
+     counts.push(0);
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/LastValue.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/LastValue.js
+index 5b91bc6..cb68dff 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/LastValue.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/LastValue.js
+@@ -29,9 +29,9 @@ var __read = (this && this.__read) || function (o, n) {
+     }
+     return ar;
+ };
+-import { AggregatorKind, } from './types';
++import { AggregatorKind, } from './types.js';
+ import { millisToHrTime, hrTimeToMicroseconds } from '@opentelemetry/core';
+-import { DataPointType, } from '../export/MetricData';
++import { DataPointType, } from '../export/MetricData.js';
+ var LastValueAccumulation = /** @class */ (function () {
+     function LastValueAccumulation(startTime, _current, sampleTime) {
+         if (_current === void 0) { _current = 0; }
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Sum.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Sum.js
+index f82c79f..00f6546 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Sum.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/Sum.js
+@@ -29,8 +29,8 @@ var __read = (this && this.__read) || function (o, n) {
+     }
+     return ar;
+ };
+-import { AggregatorKind, } from './types';
+-import { DataPointType, } from '../export/MetricData';
++import { AggregatorKind, } from './types.js';
++import { DataPointType, } from '../export/MetricData.js';
+ var SumAccumulation = /** @class */ (function () {
+     function SumAccumulation(startTime, monotonic, _current, reset) {
+         if (_current === void 0) { _current = 0; }
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/ExponentMapping.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/ExponentMapping.js
+index b115781..7bdca50 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/ExponentMapping.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/ExponentMapping.js
+@@ -13,9 +13,9 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import * as ieee754 from './ieee754';
+-import * as util from '../util';
+-import { MappingError } from './types';
++import * as ieee754 from './ieee754.js';
++import * as util from '../util.js';
++import { MappingError } from './types.js';
+ /**
+  * ExponentMapping implements exponential mapping functions for
+  * scales <=0. For scales > 0 LogarithmMapping should be used.
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/LogarithmMapping.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/LogarithmMapping.js
+index b3e53b2..748ef75 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/LogarithmMapping.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/LogarithmMapping.js
+@@ -13,9 +13,9 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import * as ieee754 from './ieee754';
+-import * as util from '../util';
+-import { MappingError } from './types';
++import * as ieee754 from './ieee754.js';
++import * as util from '../util.js';
++import { MappingError } from './types.js';
+ /**
+  * LogarithmMapping implements exponential mapping functions for scale > 0.
+  * For scales <= 0 the exponent mapping should be used.
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/getMapping.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/getMapping.js
+index 2ba4011..92edd98 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/getMapping.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/exponential-histogram/mapping/getMapping.js
+@@ -13,9 +13,9 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { ExponentMapping } from './ExponentMapping';
+-import { LogarithmMapping } from './LogarithmMapping';
+-import { MappingError } from './types';
++import { ExponentMapping } from './ExponentMapping.js';
++import { LogarithmMapping } from './LogarithmMapping.js';
++import { MappingError } from './types.js';
+ var MIN_SCALE = -10;
+ var MAX_SCALE = 20;
+ var PREBUILT_MAPPINGS = Array.from({ length: 31 }, function (_, i) {
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/index.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/index.js
+index 99ec030..9b68827 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/index.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/aggregator/index.js
+@@ -13,9 +13,9 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { DropAggregator } from './Drop';
+-export { HistogramAccumulation, HistogramAggregator } from './Histogram';
+-export { ExponentialHistogramAccumulation, ExponentialHistogramAggregator, } from './ExponentialHistogram';
+-export { LastValueAccumulation, LastValueAggregator } from './LastValue';
+-export { SumAccumulation, SumAggregator } from './Sum';
++export { DropAggregator } from './Drop.js';
++export { HistogramAccumulation, HistogramAggregator } from './Histogram.js';
++export { ExponentialHistogramAccumulation, ExponentialHistogramAggregator, } from './ExponentialHistogram.js';
++export { LastValueAccumulation, LastValueAggregator } from './LastValue.js';
++export { SumAccumulation, SumAggregator } from './Sum.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/AlignedHistogramBucketExemplarReservoir.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/AlignedHistogramBucketExemplarReservoir.js
+index 01d0222..6210b2d 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/AlignedHistogramBucketExemplarReservoir.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/AlignedHistogramBucketExemplarReservoir.js
+@@ -28,7 +28,7 @@ var __extends = (this && this.__extends) || (function () {
+         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+     };
+ })();
+-import { FixedSizeExemplarReservoirBase } from './ExemplarReservoir';
++import { FixedSizeExemplarReservoirBase } from './ExemplarReservoir.js';
+ /**
+  * AlignedHistogramBucketExemplarReservoir takes the same boundaries
+  * configuration of a Histogram. This algorithm keeps the last seen measurement
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/SimpleFixedSizeExemplarReservoir.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/SimpleFixedSizeExemplarReservoir.js
+index 5798aa8..088fd91 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/SimpleFixedSizeExemplarReservoir.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/SimpleFixedSizeExemplarReservoir.js
+@@ -28,7 +28,7 @@ var __extends = (this && this.__extends) || (function () {
+         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+     };
+ })();
+-import { FixedSizeExemplarReservoirBase } from './ExemplarReservoir';
++import { FixedSizeExemplarReservoirBase } from './ExemplarReservoir.js';
+ /**
+  * Fixed size reservoir that uses equivalent of naive reservoir sampling
+  * algorithm to accept measurements.
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/index.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/index.js
+index 44787ab..8a11e91 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/index.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/exemplar/index.js
+@@ -13,10 +13,10 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { AlwaysSampleExemplarFilter } from './AlwaysSampleExemplarFilter';
+-export { NeverSampleExemplarFilter } from './NeverSampleExemplarFilter';
+-export { WithTraceExemplarFilter } from './WithTraceExemplarFilter';
+-export { FixedSizeExemplarReservoirBase, } from './ExemplarReservoir';
+-export { AlignedHistogramBucketExemplarReservoir } from './AlignedHistogramBucketExemplarReservoir';
+-export { SimpleFixedSizeExemplarReservoir } from './SimpleFixedSizeExemplarReservoir';
++export { AlwaysSampleExemplarFilter } from './AlwaysSampleExemplarFilter.js';
++export { NeverSampleExemplarFilter } from './NeverSampleExemplarFilter.js';
++export { WithTraceExemplarFilter } from './WithTraceExemplarFilter.js';
++export { FixedSizeExemplarReservoirBase, } from './ExemplarReservoir.js';
++export { AlignedHistogramBucketExemplarReservoir } from './AlignedHistogramBucketExemplarReservoir.js';
++export { SimpleFixedSizeExemplarReservoir } from './SimpleFixedSizeExemplarReservoir.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/export/AggregationSelector.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/export/AggregationSelector.js
+index 967f39c..715b259 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/export/AggregationSelector.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/export/AggregationSelector.js
+@@ -13,8 +13,8 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { Aggregation } from '../view/Aggregation';
+-import { AggregationTemporality } from './AggregationTemporality';
++import { Aggregation } from '../view/Aggregation.js';
++import { AggregationTemporality } from './AggregationTemporality.js';
+ export var DEFAULT_AGGREGATION_SELECTOR = function (_instrumentType) { return Aggregation.Default(); };
+ export var DEFAULT_AGGREGATION_TEMPORALITY_SELECTOR = function (_instrumentType) { return AggregationTemporality.CUMULATIVE; };
+ //# sourceMappingURL=AggregationSelector.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/export/ConsoleMetricExporter.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/export/ConsoleMetricExporter.js
+index 95b1db1..54bc0a5 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/export/ConsoleMetricExporter.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/export/ConsoleMetricExporter.js
+@@ -25,7 +25,7 @@ var __values = (this && this.__values) || function(o) {
+  * limitations under the License.
+  */
+ import { ExportResultCode } from '@opentelemetry/core';
+-import { DEFAULT_AGGREGATION_TEMPORALITY_SELECTOR, } from './AggregationSelector';
++import { DEFAULT_AGGREGATION_TEMPORALITY_SELECTOR, } from './AggregationSelector.js';
+ /**
+  * This is an implementation of {@link PushMetricExporter} that prints metrics to the
+  * console. This class can be used for diagnostic purposes.
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/export/MetricReader.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/export/MetricReader.js
+index c2e2486..4191876 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/export/MetricReader.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/export/MetricReader.js
+@@ -75,8 +75,8 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+     return to.concat(ar || Array.prototype.slice.call(from));
+ };
+ import * as api from '@opentelemetry/api';
+-import { FlatMap, callWithTimeout } from '../utils';
+-import { DEFAULT_AGGREGATION_SELECTOR, DEFAULT_AGGREGATION_TEMPORALITY_SELECTOR, } from './AggregationSelector';
++import { FlatMap, callWithTimeout } from '../utils.js';
++import { DEFAULT_AGGREGATION_SELECTOR, DEFAULT_AGGREGATION_TEMPORALITY_SELECTOR, } from './AggregationSelector.js';
+ /**
+  * A registered reader of metrics that, when linked to a {@link MetricProducer}, offers global
+  * control over metrics.
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/export/PeriodicExportingMetricReader.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/export/PeriodicExportingMetricReader.js
+index 67fa6c2..8fa659d 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/export/PeriodicExportingMetricReader.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/export/PeriodicExportingMetricReader.js
+@@ -91,8 +91,8 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+ };
+ import * as api from '@opentelemetry/api';
+ import { internal, ExportResultCode, globalErrorHandler, unrefTimer, } from '@opentelemetry/core';
+-import { MetricReader } from './MetricReader';
+-import { callWithTimeout, TimeoutError } from '../utils';
++import { MetricReader } from './MetricReader.js';
++import { callWithTimeout, TimeoutError } from '../utils.js';
+ /**
+  * {@link MetricReader} which collects metrics based on a user-configurable time interval, and passes the metrics to
+  * the configured {@link PushMetricExporter}
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/index.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/index.js
+index 5d1d0e8..040688b 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/index.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/index.js
+@@ -13,15 +13,15 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { AggregationTemporality } from './export/AggregationTemporality';
+-export { DataPointType, } from './export/MetricData';
+-export { MetricReader } from './export/MetricReader';
+-export { PeriodicExportingMetricReader, } from './export/PeriodicExportingMetricReader';
+-export { InMemoryMetricExporter } from './export/InMemoryMetricExporter';
+-export { ConsoleMetricExporter } from './export/ConsoleMetricExporter';
+-export { InstrumentType } from './InstrumentDescriptor';
+-export { MeterProvider } from './MeterProvider';
+-export { DefaultAggregation, ExplicitBucketHistogramAggregation, ExponentialHistogramAggregation, DropAggregation, HistogramAggregation, LastValueAggregation, SumAggregation, Aggregation, } from './view/Aggregation';
+-export { View } from './view/View';
+-export { TimeoutError } from './utils';
++export { AggregationTemporality } from './export/AggregationTemporality.js';
++export { DataPointType, } from './export/MetricData.js';
++export { MetricReader } from './export/MetricReader.js';
++export { PeriodicExportingMetricReader, } from './export/PeriodicExportingMetricReader.js';
++export { InMemoryMetricExporter } from './export/InMemoryMetricExporter.js';
++export { ConsoleMetricExporter } from './export/ConsoleMetricExporter.js';
++export { InstrumentType } from './InstrumentDescriptor.js';
++export { MeterProvider } from './MeterProvider.js';
++export { DefaultAggregation, ExplicitBucketHistogramAggregation, ExponentialHistogramAggregation, DropAggregation, HistogramAggregation, LastValueAggregation, SumAggregation, Aggregation, } from './view/Aggregation.js';
++export { View } from './view/View.js';
++export { TimeoutError } from './utils.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/AsyncMetricStorage.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/AsyncMetricStorage.js
+index 7957a27..dbf336e 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/AsyncMetricStorage.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/AsyncMetricStorage.js
+@@ -44,10 +44,10 @@ var __read = (this && this.__read) || function (o, n) {
+     }
+     return ar;
+ };
+-import { MetricStorage } from './MetricStorage';
+-import { DeltaMetricProcessor } from './DeltaMetricProcessor';
+-import { TemporalMetricProcessor } from './TemporalMetricProcessor';
+-import { AttributeHashMap } from './HashMap';
++import { MetricStorage } from './MetricStorage.js';
++import { DeltaMetricProcessor } from './DeltaMetricProcessor.js';
++import { TemporalMetricProcessor } from './TemporalMetricProcessor.js';
++import { AttributeHashMap } from './HashMap.js';
+ /**
+  * Internal interface.
+  *
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/DeltaMetricProcessor.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/DeltaMetricProcessor.js
+index b1e0554..7ad9f66 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/DeltaMetricProcessor.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/DeltaMetricProcessor.js
+@@ -29,8 +29,8 @@ var __read = (this && this.__read) || function (o, n) {
+     }
+     return ar;
+ };
+-import { hashAttributes } from '../utils';
+-import { AttributeHashMap } from './HashMap';
++import { hashAttributes } from '../utils.js';
++import { AttributeHashMap } from './HashMap.js';
+ /**
+  * Internal interface.
+  *
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/HashMap.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/HashMap.js
+index 1c8192e..4bad301 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/HashMap.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/HashMap.js
+@@ -55,7 +55,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
+         if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+     }
+ };
+-import { hashAttributes } from '../utils';
++import { hashAttributes } from '../utils.js';
+ var HashMap = /** @class */ (function () {
+     function HashMap(_hash) {
+         this._hash = _hash;
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MeterProviderSharedState.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MeterProviderSharedState.js
+index 5bb83c5..e1d723d 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MeterProviderSharedState.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MeterProviderSharedState.js
+@@ -24,9 +24,9 @@ var __values = (this && this.__values) || function(o) {
+     };
+     throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+ };
+-import { instrumentationScopeId } from '../utils';
+-import { ViewRegistry } from '../view/ViewRegistry';
+-import { MeterSharedState } from './MeterSharedState';
++import { instrumentationScopeId } from '../utils.js';
++import { ViewRegistry } from '../view/ViewRegistry.js';
++import { MeterSharedState } from './MeterSharedState.js';
+ /**
+  * An internal record for shared meter provider states.
+  */
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MeterSharedState.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MeterSharedState.js
+index b89ae79..e2a8193 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MeterSharedState.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MeterSharedState.js
+@@ -65,15 +65,15 @@ var __read = (this && this.__read) || function (o, n) {
+     }
+     return ar;
+ };
+-import { createInstrumentDescriptorWithView, } from '../InstrumentDescriptor';
+-import { Meter } from '../Meter';
+-import { isNotNullish } from '../utils';
+-import { AsyncMetricStorage } from './AsyncMetricStorage';
+-import { MetricStorageRegistry } from './MetricStorageRegistry';
+-import { MultiMetricStorage } from './MultiWritableMetricStorage';
+-import { ObservableRegistry } from './ObservableRegistry';
+-import { SyncMetricStorage } from './SyncMetricStorage';
+-import { AttributesProcessor } from '../view/AttributesProcessor';
++import { createInstrumentDescriptorWithView, } from '../InstrumentDescriptor.js';
++import { Meter } from '../Meter.js';
++import { isNotNullish } from '../utils.js';
++import { AsyncMetricStorage } from './AsyncMetricStorage.js';
++import { MetricStorageRegistry } from './MetricStorageRegistry.js';
++import { MultiMetricStorage } from './MultiWritableMetricStorage.js';
++import { ObservableRegistry } from './ObservableRegistry.js';
++import { SyncMetricStorage } from './SyncMetricStorage.js';
++import { AttributesProcessor } from '../view/AttributesProcessor.js';
+ /**
+  * An internal record for shared meter provider states.
+  */
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MetricStorage.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MetricStorage.js
+index 247d3bc..3ca933b 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MetricStorage.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MetricStorage.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { createInstrumentDescriptor, } from '../InstrumentDescriptor';
++import { createInstrumentDescriptor, } from '../InstrumentDescriptor.js';
+ /**
+  * Internal interface.
+  *
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MetricStorageRegistry.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MetricStorageRegistry.js
+index d7d9c71..8917d6a 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MetricStorageRegistry.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/MetricStorageRegistry.js
+@@ -24,9 +24,9 @@ var __values = (this && this.__values) || function(o) {
+     };
+     throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+ };
+-import { isDescriptorCompatibleWith, } from '../InstrumentDescriptor';
++import { isDescriptorCompatibleWith, } from '../InstrumentDescriptor.js';
+ import * as api from '@opentelemetry/api';
+-import { getConflictResolutionRecipe, getIncompatibilityDetails, } from '../view/RegistrationConflicts';
++import { getConflictResolutionRecipe, getIncompatibilityDetails, } from '../view/RegistrationConflicts.js';
+ /**
+  * Internal class for storing {@link MetricStorage}
+  */
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/ObservableRegistry.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/ObservableRegistry.js
+index 37c905d..f183890 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/ObservableRegistry.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/ObservableRegistry.js
+@@ -75,9 +75,9 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+     return to.concat(ar || Array.prototype.slice.call(from));
+ };
+ import { diag, } from '@opentelemetry/api';
+-import { isObservableInstrument } from '../Instruments';
+-import { BatchObservableResultImpl, ObservableResultImpl, } from '../ObservableResult';
+-import { callWithTimeout, PromiseAllSettled, isPromiseAllSettledRejectionResult, setEquals, } from '../utils';
++import { isObservableInstrument } from '../Instruments.js';
++import { BatchObservableResultImpl, ObservableResultImpl, } from '../ObservableResult.js';
++import { callWithTimeout, PromiseAllSettled, isPromiseAllSettledRejectionResult, setEquals, } from '../utils.js';
+ /**
+  * An internal interface for managing ObservableCallbacks.
+  *
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/SyncMetricStorage.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/SyncMetricStorage.js
+index c4c3749..b279ee8 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/SyncMetricStorage.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/SyncMetricStorage.js
+@@ -28,9 +28,9 @@ var __extends = (this && this.__extends) || (function () {
+         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+     };
+ })();
+-import { MetricStorage } from './MetricStorage';
+-import { DeltaMetricProcessor } from './DeltaMetricProcessor';
+-import { TemporalMetricProcessor } from './TemporalMetricProcessor';
++import { MetricStorage } from './MetricStorage.js';
++import { DeltaMetricProcessor } from './DeltaMetricProcessor.js';
++import { TemporalMetricProcessor } from './TemporalMetricProcessor.js';
+ /**
+  * Internal interface.
+  *
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/TemporalMetricProcessor.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/TemporalMetricProcessor.js
+index d386992..9f5e74c 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/state/TemporalMetricProcessor.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/state/TemporalMetricProcessor.js
+@@ -40,8 +40,8 @@ var __read = (this && this.__read) || function (o, n) {
+     }
+     return ar;
+ };
+-import { AggregationTemporality } from '../export/AggregationTemporality';
+-import { AttributeHashMap } from './HashMap';
++import { AggregationTemporality } from '../export/AggregationTemporality.js';
++import { AttributeHashMap } from './HashMap.js';
+ /**
+  * Internal interface.
+  *
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/view/Aggregation.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/view/Aggregation.js
+index 3403854..61ca57c 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/view/Aggregation.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/view/Aggregation.js
+@@ -29,8 +29,8 @@ var __extends = (this && this.__extends) || (function () {
+     };
+ })();
+ import * as api from '@opentelemetry/api';
+-import { SumAggregator, DropAggregator, LastValueAggregator, HistogramAggregator, ExponentialHistogramAggregator, } from '../aggregator';
+-import { InstrumentType } from '../InstrumentDescriptor';
++import { SumAggregator, DropAggregator, LastValueAggregator, HistogramAggregator, ExponentialHistogramAggregator, } from '../aggregator/index.js';
++import { InstrumentType } from '../InstrumentDescriptor.js';
+ /**
+  * Configures how measurements are combined into metrics for views.
+  *
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/view/InstrumentSelector.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/view/InstrumentSelector.js
+index 180dcfe..5f07a9d 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/view/InstrumentSelector.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/view/InstrumentSelector.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { ExactPredicate, PatternPredicate } from './Predicate';
++import { ExactPredicate, PatternPredicate } from './Predicate.js';
+ var InstrumentSelector = /** @class */ (function () {
+     function InstrumentSelector(criteria) {
+         var _a;
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/view/MeterSelector.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/view/MeterSelector.js
+index 4176698..90b0b52 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/view/MeterSelector.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/view/MeterSelector.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { ExactPredicate } from './Predicate';
++import { ExactPredicate } from './Predicate.js';
+ var MeterSelector = /** @class */ (function () {
+     function MeterSelector(criteria) {
+         this._nameFilter = new ExactPredicate(criteria === null || criteria === void 0 ? void 0 : criteria.name);
+diff --git a/node_modules/@opentelemetry/sdk-metrics/build/esm/view/View.js b/node_modules/@opentelemetry/sdk-metrics/build/esm/view/View.js
+index 0105947..b67401c 100644
+--- a/node_modules/@opentelemetry/sdk-metrics/build/esm/view/View.js
++++ b/node_modules/@opentelemetry/sdk-metrics/build/esm/view/View.js
+@@ -13,11 +13,11 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { PatternPredicate } from './Predicate';
+-import { AttributesProcessor, FilteringAttributesProcessor, } from './AttributesProcessor';
+-import { InstrumentSelector } from './InstrumentSelector';
+-import { MeterSelector } from './MeterSelector';
+-import { Aggregation } from './Aggregation';
++import { PatternPredicate } from './Predicate.js';
++import { AttributesProcessor, FilteringAttributesProcessor, } from './AttributesProcessor.js';
++import { InstrumentSelector } from './InstrumentSelector.js';
++import { MeterSelector } from './MeterSelector.js';
++import { Aggregation } from './Aggregation.js';
+ function isSelectorNotProvided(options) {
+     return (options.instrumentName == null &&
+         options.instrumentType == null &&

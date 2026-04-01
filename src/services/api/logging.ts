@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { APIError } from '@anthropic-ai/sdk'
 import type {
   BetaStopReason,
@@ -114,7 +116,17 @@ function detectGateway({
   if (headers) {
     // Header names are already lowercase from the Headers API
     const headerNames: string[] = []
-    headers.forEach((_, key) => headerNames.push(key))
+    if (typeof headers.forEach === 'function') {
+      headers.forEach((_, key) => headerNames.push(key))
+    } else if (typeof headers.keys === 'function') {
+      for (const key of headers.keys()) {
+        headerNames.push(key)
+      }
+    } else {
+      for (const key of Object.keys(headers)) {
+        headerNames.push(key)
+      }
+    }
     for (const [gw, { prefixes }] of Object.entries(GATEWAY_FINGERPRINTS)) {
       if (prefixes.some(p => headerNames.some(h => h.startsWith(p)))) {
         return gw as KnownGateway
@@ -162,8 +174,8 @@ function getAnthropicEnvMetadata() {
 }
 
 function getBuildAgeMinutes(): number | undefined {
-  if (!MACRO.BUILD_TIME) return undefined
-  const buildTime = new Date(MACRO.BUILD_TIME).getTime()
+  if (!'2026-03-31T16:38:38.750Z') return undefined
+  const buildTime = new Date('2026-03-31T16:38:38.750Z').getTime()
   if (isNaN(buildTime)) return undefined
   return Math.floor((Date.now() - buildTime) / 60000)
 }
@@ -477,10 +489,10 @@ function logAPISuccess({
       : {}),
     messageCount,
     messageTokens,
-    inputTokens: usage.input_tokens,
-    outputTokens: usage.output_tokens,
-    cachedInputTokens: usage.cache_read_input_tokens ?? 0,
-    uncachedInputTokens: usage.cache_creation_input_tokens ?? 0,
+    inputTokens: usage?.input_tokens ?? 0,
+    outputTokens: usage?.output_tokens ?? 0,
+    cachedInputTokens: usage?.cache_read_input_tokens ?? 0,
+    uncachedInputTokens: usage?.cache_creation_input_tokens ?? 0,
     durationMs: durationMs,
     durationMsIncludingRetries: durationMsIncludingRetries,
     attempt: attempt,
@@ -717,10 +729,10 @@ export function logAPISuccessAndDuration({
   // Log API request event for OTLP
   void logOTelEvent('api_request', {
     model,
-    input_tokens: String(usage.input_tokens),
-    output_tokens: String(usage.output_tokens),
-    cache_read_tokens: String(usage.cache_read_input_tokens),
-    cache_creation_tokens: String(usage.cache_creation_input_tokens),
+    input_tokens: String(usage?.input_tokens ?? 0),
+    output_tokens: String(usage?.output_tokens ?? 0),
+    cache_read_tokens: String(usage?.cache_read_input_tokens ?? 0),
+    cache_creation_tokens: String(usage?.cache_creation_input_tokens ?? 0),
     cost_usd: String(costUSD),
     duration_ms: String(durationMs),
     speed: fastMode ? 'fast' : 'normal',
@@ -763,10 +775,10 @@ export function logAPISuccessAndDuration({
   // Pass the span to correctly match responses to requests when beta tracing is enabled
   endLLMRequestSpan(llmSpan, {
     success: true,
-    inputTokens: usage.input_tokens,
-    outputTokens: usage.output_tokens,
-    cacheReadTokens: usage.cache_read_input_tokens,
-    cacheCreationTokens: usage.cache_creation_input_tokens,
+    inputTokens: usage?.input_tokens ?? 0,
+    outputTokens: usage?.output_tokens ?? 0,
+    cacheReadTokens: usage?.cache_read_input_tokens ?? 0,
+    cacheCreationTokens: usage?.cache_creation_input_tokens ?? 0,
     attempt,
     modelOutput,
     thinkingOutput,

@@ -6,12 +6,15 @@
  * The npm semver fallback always uses { loose: true }.
  */
 
+import { createRequire } from 'node:module'
+
 let _npmSemver: typeof import('semver') | undefined
 
 function getNpmSemver(): typeof import('semver') {
   if (!_npmSemver) {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    _npmSemver = require('semver') as typeof import('semver')
+    // Use createRequire so this works in both CJS and ESM contexts
+    const _require = createRequire(import.meta.url)
+    _npmSemver = _require('semver') as typeof import('semver')
   }
   return _npmSemver
 }

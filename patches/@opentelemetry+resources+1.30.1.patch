@@ -1,0 +1,480 @@
+diff --git a/node_modules/@opentelemetry/resources/build/esm/Resource.js b/node_modules/@opentelemetry/resources/build/esm/Resource.js
+index 0c9b0b0..c3bf8e1 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/Resource.js
++++ b/node_modules/@opentelemetry/resources/build/esm/Resource.js
+@@ -79,7 +79,7 @@ var __read = (this && this.__read) || function (o, n) {
+ import { diag } from '@opentelemetry/api';
+ import { SEMRESATTRS_SERVICE_NAME, SEMRESATTRS_TELEMETRY_SDK_LANGUAGE, SEMRESATTRS_TELEMETRY_SDK_NAME, SEMRESATTRS_TELEMETRY_SDK_VERSION, } from '@opentelemetry/semantic-conventions';
+ import { SDK_INFO } from '@opentelemetry/core';
+-import { defaultServiceName } from './platform';
++import { defaultServiceName } from './platform/index.js';
+ /**
+  * A Resource describes the entity for which a signals (metrics or trace) are
+  * collected.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detect-resources.js b/node_modules/@opentelemetry/resources/build/esm/detect-resources.js
+index 1b4f3d2..3926a40 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detect-resources.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detect-resources.js
+@@ -49,9 +49,9 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
+         if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+     }
+ };
+-import { Resource } from './Resource';
++import { Resource } from './Resource.js';
+ import { diag } from '@opentelemetry/api';
+-import { isPromiseLike } from './utils';
++import { isPromiseLike } from './utils.js';
+ /**
+  * Runs all resource detectors and returns the results merged into a single Resource. Promise
+  * does not resolve until all the underlying detectors have resolved, unlike
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/BrowserDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/BrowserDetector.js
+index 4961b17..b9a0462 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/BrowserDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/BrowserDetector.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { browserDetectorSync } from './BrowserDetectorSync';
++import { browserDetectorSync } from './BrowserDetectorSync.js';
+ /**
+  * BrowserDetector will be used to detect the resources related to browser.
+  */
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/BrowserDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/BrowserDetectorSync.js
+index 5a994f0..563bf92 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/BrowserDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/BrowserDetectorSync.js
+@@ -26,7 +26,7 @@ var __assign = (this && this.__assign) || function () {
+ };
+ import { SEMRESATTRS_PROCESS_RUNTIME_DESCRIPTION, SEMRESATTRS_PROCESS_RUNTIME_NAME, SEMRESATTRS_PROCESS_RUNTIME_VERSION, } from '@opentelemetry/semantic-conventions';
+ import { diag } from '@opentelemetry/api';
+-import { Resource } from '../Resource';
++import { Resource } from '../Resource.js';
+ /**
+  * BrowserDetectorSync will be used to detect the resources related to browser.
+  */
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/EnvDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/EnvDetector.js
+index 2ece0e9..a8e06cd 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/EnvDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/EnvDetector.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { envDetectorSync } from './EnvDetectorSync';
++import { envDetectorSync } from './EnvDetectorSync.js';
+ /**
+  * EnvDetector can be used to detect the presence of and create a Resource
+  * from the OTEL_RESOURCE_ATTRIBUTES environment variable.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/EnvDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/EnvDetectorSync.js
+index 45acb9e..df8a5a2 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/EnvDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/EnvDetectorSync.js
+@@ -43,7 +43,7 @@ var __read = (this && this.__read) || function (o, n) {
+ import { diag } from '@opentelemetry/api';
+ import { getEnv } from '@opentelemetry/core';
+ import { SEMRESATTRS_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
+-import { Resource } from '../Resource';
++import { Resource } from '../Resource.js';
+ /**
+  * EnvDetectorSync can be used to detect the presence of and create a Resource
+  * from the OTEL_RESOURCE_ATTRIBUTES environment variable.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/NoopDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/NoopDetector.js
+index 4ede421..cea3b35 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/NoopDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/NoopDetector.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { noopDetectorSync } from './NoopDetectorSync';
++import { noopDetectorSync } from './NoopDetectorSync.js';
+ var NoopDetector = /** @class */ (function () {
+     function NoopDetector() {
+     }
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/NoopDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/NoopDetectorSync.js
+index c6c2c0b..5963d56 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/NoopDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/NoopDetectorSync.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { Resource } from '../Resource';
++import { Resource } from '../Resource.js';
+ var NoopDetectorSync = /** @class */ (function () {
+     function NoopDetectorSync() {
+     }
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/index.js b/node_modules/@opentelemetry/resources/build/esm/detectors/index.js
+index de0cd36..1e59d1f 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/index.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/index.js
+@@ -13,9 +13,9 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { hostDetector, hostDetectorSync, osDetector, osDetectorSync, processDetector, processDetectorSync, serviceInstanceIdDetectorSync, } from './platform';
+-export { browserDetector } from './BrowserDetector';
+-export { envDetector } from './EnvDetector';
+-export { browserDetectorSync } from './BrowserDetectorSync';
+-export { envDetectorSync } from './EnvDetectorSync';
++export { hostDetector, hostDetectorSync, osDetector, osDetectorSync, processDetector, processDetectorSync, serviceInstanceIdDetectorSync, } from './platform/index.js';
++export { browserDetector } from './BrowserDetector.js';
++export { envDetector } from './EnvDetector.js';
++export { browserDetectorSync } from './BrowserDetectorSync.js';
++export { envDetectorSync } from './EnvDetectorSync.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/HostDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/HostDetector.js
+index 209e63b..49f916e 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/HostDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/HostDetector.js
+@@ -13,6 +13,6 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { noopDetector } from '../../NoopDetector';
++import { noopDetector } from '../../NoopDetector.js';
+ export var hostDetector = noopDetector;
+ //# sourceMappingURL=HostDetector.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/HostDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/HostDetectorSync.js
+index cb8b1c3..deec16a 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/HostDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/HostDetectorSync.js
+@@ -13,6 +13,6 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { noopDetectorSync } from '../../NoopDetectorSync';
++import { noopDetectorSync } from '../../NoopDetectorSync.js';
+ export var hostDetectorSync = noopDetectorSync;
+ //# sourceMappingURL=HostDetectorSync.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/OSDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/OSDetector.js
+index d3d328c..4aec966 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/OSDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/OSDetector.js
+@@ -13,6 +13,6 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { noopDetector } from '../../NoopDetector';
++import { noopDetector } from '../../NoopDetector.js';
+ export var osDetector = noopDetector;
+ //# sourceMappingURL=OSDetector.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/OSDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/OSDetectorSync.js
+index b958b07..a869e8d 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/OSDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/OSDetectorSync.js
+@@ -13,6 +13,6 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { noopDetectorSync } from '../../NoopDetectorSync';
++import { noopDetectorSync } from '../../NoopDetectorSync.js';
+ export var osDetectorSync = noopDetectorSync;
+ //# sourceMappingURL=OSDetectorSync.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ProcessDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ProcessDetector.js
+index 8cb856a..1400f3a 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ProcessDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ProcessDetector.js
+@@ -13,6 +13,6 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { noopDetector } from '../../NoopDetector';
++import { noopDetector } from '../../NoopDetector.js';
+ export var processDetector = noopDetector;
+ //# sourceMappingURL=ProcessDetector.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ProcessDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ProcessDetectorSync.js
+index 7f399d6..2160df8 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ProcessDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ProcessDetectorSync.js
+@@ -13,6 +13,6 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { noopDetector } from '../../NoopDetector';
++import { noopDetector } from '../../NoopDetector.js';
+ export var processDetectorSync = noopDetector;
+ //# sourceMappingURL=ProcessDetectorSync.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ServiceInstanceIdDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ServiceInstanceIdDetectorSync.js
+index 5916f74..ef66e71 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ServiceInstanceIdDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/ServiceInstanceIdDetectorSync.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { noopDetectorSync } from '../../NoopDetectorSync';
++import { noopDetectorSync } from '../../NoopDetectorSync.js';
+ /**
+  * @experimental
+  */
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/index.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/index.js
+index 8d0b44b..200f1c7 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/index.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/browser/index.js
+@@ -13,11 +13,11 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { hostDetector } from './HostDetector';
+-export { hostDetectorSync } from './HostDetectorSync';
+-export { osDetector } from './OSDetector';
+-export { osDetectorSync } from './OSDetectorSync';
+-export { processDetector } from './ProcessDetector';
+-export { processDetectorSync } from './ProcessDetectorSync';
+-export { serviceInstanceIdDetectorSync } from './ServiceInstanceIdDetectorSync';
++export { hostDetector } from './HostDetector.js';
++export { hostDetectorSync } from './HostDetectorSync.js';
++export { osDetector } from './OSDetector.js';
++export { osDetectorSync } from './OSDetectorSync.js';
++export { processDetector } from './ProcessDetector.js';
++export { processDetectorSync } from './ProcessDetectorSync.js';
++export { serviceInstanceIdDetectorSync } from './ServiceInstanceIdDetectorSync.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/index.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/index.js
+index f93e126..cdfa451 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/index.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { hostDetector, hostDetectorSync, osDetector, osDetectorSync, processDetector, processDetectorSync, serviceInstanceIdDetectorSync, } from './node';
++export { hostDetector, hostDetectorSync, osDetector, osDetectorSync, processDetector, processDetectorSync, serviceInstanceIdDetectorSync, } from './node/index.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/HostDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/HostDetector.js
+index 65bfea8..2f4acbb 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/HostDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/HostDetector.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { hostDetectorSync } from './HostDetectorSync';
++import { hostDetectorSync } from './HostDetectorSync.js';
+ /**
+  * HostDetector detects the resources related to the host current process is
+  * running on. Currently only non-cloud-based attributes are included.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/HostDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/HostDetectorSync.js
+index 654152f..14d4a38 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/HostDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/HostDetectorSync.js
+@@ -14,10 +14,10 @@
+  * limitations under the License.
+  */
+ import { SEMRESATTRS_HOST_ARCH, SEMRESATTRS_HOST_ID, SEMRESATTRS_HOST_NAME, } from '@opentelemetry/semantic-conventions';
+-import { Resource } from '../../../Resource';
++import { Resource } from '../../../Resource.js';
+ import { arch, hostname } from 'os';
+-import { normalizeArch } from './utils';
+-import { getMachineId } from './machine-id/getMachineId';
++import { normalizeArch } from './utils.js';
++import { getMachineId } from './machine-id/getMachineId.js';
+ /**
+  * HostDetectorSync detects the resources related to the host current process is
+  * running on. Currently only non-cloud-based attributes are included.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/OSDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/OSDetector.js
+index 0dfd08e..d33cb1a 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/OSDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/OSDetector.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { osDetectorSync } from './OSDetectorSync';
++import { osDetectorSync } from './OSDetectorSync.js';
+ /**
+  * OSDetector detects the resources related to the operating system (OS) on
+  * which the process represented by this resource is running.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/OSDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/OSDetectorSync.js
+index e80c23c..936a71f 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/OSDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/OSDetectorSync.js
+@@ -14,9 +14,9 @@
+  * limitations under the License.
+  */
+ import { SEMRESATTRS_OS_TYPE, SEMRESATTRS_OS_VERSION, } from '@opentelemetry/semantic-conventions';
+-import { Resource } from '../../../Resource';
++import { Resource } from '../../../Resource.js';
+ import { platform, release } from 'os';
+-import { normalizeType } from './utils';
++import { normalizeType } from './utils.js';
+ /**
+  * OSDetectorSync detects the resources related to the operating system (OS) on
+  * which the process represented by this resource is running.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ProcessDetector.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ProcessDetector.js
+index 778ba1f..416a55e 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ProcessDetector.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ProcessDetector.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { processDetectorSync } from './ProcessDetectorSync';
++import { processDetectorSync } from './ProcessDetectorSync.js';
+ /**
+  * ProcessDetector will be used to detect the resources related current process running
+  * and being instrumented from the NodeJS Process module.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ProcessDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ProcessDetectorSync.js
+index da2b480..a53df8b 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ProcessDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ProcessDetectorSync.js
+@@ -40,7 +40,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+ };
+ import { diag } from '@opentelemetry/api';
+ import { SEMRESATTRS_PROCESS_COMMAND, SEMRESATTRS_PROCESS_COMMAND_ARGS, SEMRESATTRS_PROCESS_EXECUTABLE_NAME, SEMRESATTRS_PROCESS_EXECUTABLE_PATH, SEMRESATTRS_PROCESS_OWNER, SEMRESATTRS_PROCESS_PID, SEMRESATTRS_PROCESS_RUNTIME_DESCRIPTION, SEMRESATTRS_PROCESS_RUNTIME_NAME, SEMRESATTRS_PROCESS_RUNTIME_VERSION, } from '@opentelemetry/semantic-conventions';
+-import { Resource } from '../../../Resource';
++import { Resource } from '../../../Resource.js';
+ import * as os from 'os';
+ /**
+  * ProcessDetectorSync will be used to detect the resources related current process running
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ServiceInstanceIdDetectorSync.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ServiceInstanceIdDetectorSync.js
+index fc00cfb..10579d5 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ServiceInstanceIdDetectorSync.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/ServiceInstanceIdDetectorSync.js
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ import { SEMRESATTRS_SERVICE_INSTANCE_ID } from '@opentelemetry/semantic-conventions';
+-import { Resource } from '../../../Resource';
++import { Resource } from '../../../Resource.js';
+ import { randomUUID } from 'crypto';
+ /**
+  * ServiceInstanceIdDetectorSync detects the resources related to the service instance ID.
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/index.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/index.js
+index 8d0b44b..200f1c7 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/index.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/index.js
+@@ -13,11 +13,11 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { hostDetector } from './HostDetector';
+-export { hostDetectorSync } from './HostDetectorSync';
+-export { osDetector } from './OSDetector';
+-export { osDetectorSync } from './OSDetectorSync';
+-export { processDetector } from './ProcessDetector';
+-export { processDetectorSync } from './ProcessDetectorSync';
+-export { serviceInstanceIdDetectorSync } from './ServiceInstanceIdDetectorSync';
++export { hostDetector } from './HostDetector.js';
++export { hostDetectorSync } from './HostDetectorSync.js';
++export { osDetector } from './OSDetector.js';
++export { osDetectorSync } from './OSDetectorSync.js';
++export { processDetector } from './ProcessDetector.js';
++export { processDetectorSync } from './ProcessDetectorSync.js';
++export { serviceInstanceIdDetectorSync } from './ServiceInstanceIdDetectorSync.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-bsd.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-bsd.js
+index a0329f5..a004407 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-bsd.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-bsd.js
+@@ -50,7 +50,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
+     }
+ };
+ import { promises as fs } from 'fs';
+-import { execAsync } from './execAsync';
++import { execAsync } from './execAsync.js';
+ import { diag } from '@opentelemetry/api';
+ export function getMachineId() {
+     return __awaiter(this, void 0, void 0, function () {
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-darwin.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-darwin.js
+index 6ee12d6..7982d32 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-darwin.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-darwin.js
+@@ -49,7 +49,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
+         if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+     }
+ };
+-import { execAsync } from './execAsync';
++import { execAsync } from './execAsync.js';
+ import { diag } from '@opentelemetry/api';
+ export function getMachineId() {
+     return __awaiter(this, void 0, void 0, function () {
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-win.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-win.js
+index 34a08da..4b7195d 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-win.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId-win.js
+@@ -50,7 +50,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
+     }
+ };
+ import * as process from 'process';
+-import { execAsync } from './execAsync';
++import { execAsync } from './execAsync.js';
+ import { diag } from '@opentelemetry/api';
+ export function getMachineId() {
+     return __awaiter(this, void 0, void 0, function () {
+diff --git a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId.js b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId.js
+index 267f4af..0ade3a9 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId.js
++++ b/node_modules/@opentelemetry/resources/build/esm/detectors/platform/node/machine-id/getMachineId.js
+@@ -1,3 +1,5 @@
++import { createRequire as _createRequire } from 'module';
++const require = _createRequire(import.meta.url);
+ /*
+  * Copyright The OpenTelemetry Authors
+  *
+diff --git a/node_modules/@opentelemetry/resources/build/esm/index.js b/node_modules/@opentelemetry/resources/build/esm/index.js
+index b636dbf..5223660 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/index.js
++++ b/node_modules/@opentelemetry/resources/build/esm/index.js
+@@ -13,8 +13,8 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { Resource } from './Resource';
+-export { defaultServiceName } from './platform';
+-export { browserDetector, browserDetectorSync, envDetector, envDetectorSync, hostDetector, hostDetectorSync, osDetector, osDetectorSync, processDetector, processDetectorSync, serviceInstanceIdDetectorSync, } from './detectors';
+-export { detectResourcesSync, detectResources } from './detect-resources';
++export { Resource } from './Resource.js';
++export { defaultServiceName } from './platform/index.js';
++export { browserDetector, browserDetectorSync, envDetector, envDetectorSync, hostDetector, hostDetectorSync, osDetector, osDetectorSync, processDetector, processDetectorSync, serviceInstanceIdDetectorSync, } from './detectors/index.js';
++export { detectResourcesSync, detectResources } from './detect-resources.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/platform/browser/index.js b/node_modules/@opentelemetry/resources/build/esm/platform/browser/index.js
+index 82c97e8..88fbd72 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/platform/browser/index.js
++++ b/node_modules/@opentelemetry/resources/build/esm/platform/browser/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { defaultServiceName } from './default-service-name';
++export { defaultServiceName } from './default-service-name.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/platform/index.js b/node_modules/@opentelemetry/resources/build/esm/platform/index.js
+index d7ef7a7..dcf4bc7 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/platform/index.js
++++ b/node_modules/@opentelemetry/resources/build/esm/platform/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { defaultServiceName } from './node';
++export { defaultServiceName } from './node/index.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/resources/build/esm/platform/node/index.js b/node_modules/@opentelemetry/resources/build/esm/platform/node/index.js
+index 82c97e8..88fbd72 100644
+--- a/node_modules/@opentelemetry/resources/build/esm/platform/node/index.js
++++ b/node_modules/@opentelemetry/resources/build/esm/platform/node/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { defaultServiceName } from './default-service-name';
++export { defaultServiceName } from './default-service-name.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file

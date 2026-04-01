@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import type { UUID } from 'crypto'
 import { dirname } from 'path'
 import {

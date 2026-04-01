@@ -1,5 +1,7 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { c as _c } from "react/compiler-runtime";
-import { feature } from 'bun:bundle';
 import { basename } from 'path';
 import React, { useRef } from 'react';
 import { useMinDisplayTime } from '../../hooks/useMinDisplayTime.js';

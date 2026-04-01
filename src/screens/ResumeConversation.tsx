@@ -1,5 +1,7 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { c as _c } from "react/compiler-runtime";
-import { feature } from 'bun:bundle';
 import { dirname } from 'path';
 import React from 'react';
 import { useTerminalSize } from 'src/hooks/useTerminalSize.js';

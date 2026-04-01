@@ -1,0 +1,241 @@
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/BasicTracerProvider.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/BasicTracerProvider.js
+index b900164..b8a81c2 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/BasicTracerProvider.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/BasicTracerProvider.js
+@@ -41,12 +41,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+ import { context, diag, propagation, trace, } from '@opentelemetry/api';
+ import { CompositePropagator, W3CBaggagePropagator, W3CTraceContextPropagator, getEnv, merge, } from '@opentelemetry/core';
+ import { Resource } from '@opentelemetry/resources';
+-import { Tracer } from './Tracer';
+-import { loadDefaultConfig } from './config';
+-import { MultiSpanProcessor } from './MultiSpanProcessor';
+-import { NoopSpanProcessor } from './export/NoopSpanProcessor';
+-import { BatchSpanProcessor } from './platform';
+-import { reconfigureLimits } from './utility';
++import { Tracer } from './Tracer.js';
++import { loadDefaultConfig } from './config.js';
++import { MultiSpanProcessor } from './MultiSpanProcessor.js';
++import { NoopSpanProcessor } from './export/NoopSpanProcessor.js';
++import { BatchSpanProcessor } from './platform/index.js';
++import { reconfigureLimits } from './utility.js';
+ export var ForceFlushState;
+ (function (ForceFlushState) {
+     ForceFlushState[ForceFlushState["resolved"] = 0] = "resolved";
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/Span.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/Span.js
+index b6ef4c0..0f9f673 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/Span.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/Span.js
+@@ -63,7 +63,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+ import { diag, SpanStatusCode, } from '@opentelemetry/api';
+ import { addHrTimes, millisToHrTime, getTimeOrigin, hrTime, hrTimeDuration, isAttributeValue, isTimeInput, isTimeInputHrTime, otperformance, sanitizeAttributes, } from '@opentelemetry/core';
+ import { SEMATTRS_EXCEPTION_MESSAGE, SEMATTRS_EXCEPTION_STACKTRACE, SEMATTRS_EXCEPTION_TYPE, } from '@opentelemetry/semantic-conventions';
+-import { ExceptionEventName } from './enums';
++import { ExceptionEventName } from './enums.js';
+ /**
+  * This class represents a span.
+  */
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/Tracer.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/Tracer.js
+index 4fec727..16a322f 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/Tracer.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/Tracer.js
+@@ -15,9 +15,9 @@
+  */
+ import * as api from '@opentelemetry/api';
+ import { sanitizeAttributes, isTracingSuppressed, } from '@opentelemetry/core';
+-import { Span } from './Span';
+-import { mergeConfig } from './utility';
+-import { RandomIdGenerator } from './platform';
++import { Span } from './Span.js';
++import { mergeConfig } from './utility.js';
++import { RandomIdGenerator } from './platform/index.js';
+ /**
+  * This class represents a basic tracer.
+  */
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/config.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/config.js
+index 54bbea9..a55850e 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/config.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/config.js
+@@ -15,10 +15,10 @@
+  */
+ import { diag } from '@opentelemetry/api';
+ import { getEnv, TracesSamplerValues } from '@opentelemetry/core';
+-import { AlwaysOffSampler } from './sampler/AlwaysOffSampler';
+-import { AlwaysOnSampler } from './sampler/AlwaysOnSampler';
+-import { ParentBasedSampler } from './sampler/ParentBasedSampler';
+-import { TraceIdRatioBasedSampler } from './sampler/TraceIdRatioBasedSampler';
++import { AlwaysOffSampler } from './sampler/AlwaysOffSampler.js';
++import { AlwaysOnSampler } from './sampler/AlwaysOnSampler.js';
++import { ParentBasedSampler } from './sampler/ParentBasedSampler.js';
++import { TraceIdRatioBasedSampler } from './sampler/TraceIdRatioBasedSampler.js';
+ var FALLBACK_OTEL_TRACES_SAMPLER = TracesSamplerValues.AlwaysOn;
+ var DEFAULT_RATIO = 1;
+ /**
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/index.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/index.js
+index 664d632..cfbe21f 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/index.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/index.js
+@@ -13,17 +13,17 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { Tracer } from './Tracer';
+-export { BasicTracerProvider, ForceFlushState, } from './BasicTracerProvider';
+-export { BatchSpanProcessor, RandomIdGenerator } from './platform';
+-export { ConsoleSpanExporter } from './export/ConsoleSpanExporter';
+-export { InMemorySpanExporter } from './export/InMemorySpanExporter';
+-export { SimpleSpanProcessor } from './export/SimpleSpanProcessor';
+-export { NoopSpanProcessor } from './export/NoopSpanProcessor';
+-export { AlwaysOffSampler } from './sampler/AlwaysOffSampler';
+-export { AlwaysOnSampler } from './sampler/AlwaysOnSampler';
+-export { ParentBasedSampler } from './sampler/ParentBasedSampler';
+-export { TraceIdRatioBasedSampler } from './sampler/TraceIdRatioBasedSampler';
+-export { SamplingDecision } from './Sampler';
+-export { Span } from './Span';
++export { Tracer } from './Tracer.js';
++export { BasicTracerProvider, ForceFlushState, } from './BasicTracerProvider.js';
++export { BatchSpanProcessor, RandomIdGenerator } from './platform/index.js';
++export { ConsoleSpanExporter } from './export/ConsoleSpanExporter.js';
++export { InMemorySpanExporter } from './export/InMemorySpanExporter.js';
++export { SimpleSpanProcessor } from './export/SimpleSpanProcessor.js';
++export { NoopSpanProcessor } from './export/NoopSpanProcessor.js';
++export { AlwaysOffSampler } from './sampler/AlwaysOffSampler.js';
++export { AlwaysOnSampler } from './sampler/AlwaysOnSampler.js';
++export { ParentBasedSampler } from './sampler/ParentBasedSampler.js';
++export { TraceIdRatioBasedSampler } from './sampler/TraceIdRatioBasedSampler.js';
++export { SamplingDecision } from './Sampler.js';
++export { Span } from './Span.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/browser/export/BatchSpanProcessor.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/browser/export/BatchSpanProcessor.js
+index 3d764c2..c9fa76d 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/browser/export/BatchSpanProcessor.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/browser/export/BatchSpanProcessor.js
+@@ -28,7 +28,7 @@ var __extends = (this && this.__extends) || (function () {
+         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+     };
+ })();
+-import { BatchSpanProcessorBase } from '../../../export/BatchSpanProcessorBase';
++import { BatchSpanProcessorBase } from '../../../export/BatchSpanProcessorBase.js';
+ import { globalErrorHandler } from '@opentelemetry/core';
+ var BatchSpanProcessor = /** @class */ (function (_super) {
+     __extends(BatchSpanProcessor, _super);
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/browser/index.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/browser/index.js
+index 15b8091..ddc7c69 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/browser/index.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/browser/index.js
+@@ -13,6 +13,6 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { BatchSpanProcessor } from './export/BatchSpanProcessor';
+-export { RandomIdGenerator } from './RandomIdGenerator';
++export { BatchSpanProcessor } from './export/BatchSpanProcessor.js';
++export { RandomIdGenerator } from './RandomIdGenerator.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/index.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/index.js
+index 6e61c79..609c768 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/index.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { BatchSpanProcessor, RandomIdGenerator } from './node';
++export { BatchSpanProcessor, RandomIdGenerator } from './node/index.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/node/export/BatchSpanProcessor.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/node/export/BatchSpanProcessor.js
+index 61ea5fe..fab783f 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/node/export/BatchSpanProcessor.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/node/export/BatchSpanProcessor.js
+@@ -28,7 +28,7 @@ var __extends = (this && this.__extends) || (function () {
+         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+     };
+ })();
+-import { BatchSpanProcessorBase } from '../../../export/BatchSpanProcessorBase';
++import { BatchSpanProcessorBase } from '../../../export/BatchSpanProcessorBase.js';
+ var BatchSpanProcessor = /** @class */ (function (_super) {
+     __extends(BatchSpanProcessor, _super);
+     function BatchSpanProcessor() {
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/node/index.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/node/index.js
+index 15b8091..ddc7c69 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/node/index.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/platform/node/index.js
+@@ -13,6 +13,6 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { BatchSpanProcessor } from './export/BatchSpanProcessor';
+-export { RandomIdGenerator } from './RandomIdGenerator';
++export { BatchSpanProcessor } from './export/BatchSpanProcessor.js';
++export { RandomIdGenerator } from './RandomIdGenerator.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/AlwaysOffSampler.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/AlwaysOffSampler.js
+index d591bac..815703e 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/AlwaysOffSampler.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/AlwaysOffSampler.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { SamplingDecision } from '../Sampler';
++import { SamplingDecision } from '../Sampler.js';
+ /** Sampler that samples no traces. */
+ var AlwaysOffSampler = /** @class */ (function () {
+     function AlwaysOffSampler() {
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/AlwaysOnSampler.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/AlwaysOnSampler.js
+index 70e7632..72ba082 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/AlwaysOnSampler.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/AlwaysOnSampler.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { SamplingDecision } from '../Sampler';
++import { SamplingDecision } from '../Sampler.js';
+ /** Sampler that samples all traces. */
+ var AlwaysOnSampler = /** @class */ (function () {
+     function AlwaysOnSampler() {
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/ParentBasedSampler.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/ParentBasedSampler.js
+index 9e8e3e5..76edffa 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/ParentBasedSampler.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/ParentBasedSampler.js
+@@ -15,8 +15,8 @@
+  */
+ import { isSpanContextValid, TraceFlags, trace, } from '@opentelemetry/api';
+ import { globalErrorHandler } from '@opentelemetry/core';
+-import { AlwaysOffSampler } from './AlwaysOffSampler';
+-import { AlwaysOnSampler } from './AlwaysOnSampler';
++import { AlwaysOffSampler } from './AlwaysOffSampler.js';
++import { AlwaysOnSampler } from './AlwaysOnSampler.js';
+ /**
+  * A composite sampler that either respects the parent span's sampling decision
+  * or delegates to `delegateSampler` for root spans.
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/TraceIdRatioBasedSampler.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/TraceIdRatioBasedSampler.js
+index 98e4398..e41555c 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/TraceIdRatioBasedSampler.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/sampler/TraceIdRatioBasedSampler.js
+@@ -14,7 +14,7 @@
+  * limitations under the License.
+  */
+ import { isValidTraceId } from '@opentelemetry/api';
+-import { SamplingDecision } from '../Sampler';
++import { SamplingDecision } from '../Sampler.js';
+ /** Sampler that samples a given fraction of traces based of trace id deterministically. */
+ var TraceIdRatioBasedSampler = /** @class */ (function () {
+     function TraceIdRatioBasedSampler(_ratio) {
+diff --git a/node_modules/@opentelemetry/sdk-trace-base/build/esm/utility.js b/node_modules/@opentelemetry/sdk-trace-base/build/esm/utility.js
+index 5cdc6a0..7a7c53f 100644
+--- a/node_modules/@opentelemetry/sdk-trace-base/build/esm/utility.js
++++ b/node_modules/@opentelemetry/sdk-trace-base/build/esm/utility.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { buildSamplerFromEnv, loadDefaultConfig } from './config';
++import { buildSamplerFromEnv, loadDefaultConfig } from './config.js';
+ import { DEFAULT_ATTRIBUTE_COUNT_LIMIT, DEFAULT_ATTRIBUTE_VALUE_LENGTH_LIMIT, getEnvWithoutDefaults, } from '@opentelemetry/core';
+ /**
+  * Function to merge Default configuration (as specified in './config') with

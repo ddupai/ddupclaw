@@ -1,8 +1,10 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 /**
  * Conversation clearing utility.
  * This module has heavier dependencies and should be lazy-loaded when possible.
  */
-import { feature } from 'bun:bundle'
 import { randomUUID, type UUID } from 'crypto'
 import {
   getLastMainRequestId,

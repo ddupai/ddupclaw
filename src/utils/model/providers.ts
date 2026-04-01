@@ -17,6 +17,11 @@ export function getAPIProviderForStatsig(): AnalyticsMetadata_I_VERIFIED_THIS_IS
   return getAPIProvider() as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
 }
 
+/** Returns true when the CLI is configured to use a local Ollama server. */
+export function isOllamaMode(): boolean {
+  return isEnvTruthy(process.env.CLAUDE_CODE_USE_OLLAMA)
+}
+
 /**
  * Check if ANTHROPIC_BASE_URL is a first-party Anthropic API URL.
  * Returns true if not set (default API) or points to api.anthropic.com

@@ -1,3 +1,6 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 /**
  * Settings Sync Service
  *
@@ -9,7 +12,6 @@
  * Backend API: anthropic/anthropic#218817
  */
 
-import { feature } from 'bun:bundle'
 import axios from 'axios'
 import { mkdir, readFile, stat, writeFile } from 'fs/promises'
 import pickBy from 'lodash-es/pickBy.js'

@@ -1,5 +1,7 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { c as _c } from "react/compiler-runtime";
-import { feature } from 'bun:bundle';
 import chalk from 'chalk';
 import figures from 'figures';
 import React, { useMemo } from 'react';

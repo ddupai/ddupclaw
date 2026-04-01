@@ -1,0 +1,130 @@
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/NoopLoggerProvider.js b/node_modules/@opentelemetry/api-logs/build/esm/NoopLoggerProvider.js
+index 81868f2..77bfcd5 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/NoopLoggerProvider.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/NoopLoggerProvider.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { NoopLogger } from './NoopLogger';
++import { NoopLogger } from './NoopLogger.js';
+ var NoopLoggerProvider = /** @class */ (function () {
+     function NoopLoggerProvider() {
+     }
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/ProxyLogger.js b/node_modules/@opentelemetry/api-logs/build/esm/ProxyLogger.js
+index 89e048e..ae9197c 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/ProxyLogger.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/ProxyLogger.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { NOOP_LOGGER } from './NoopLogger';
++import { NOOP_LOGGER } from './NoopLogger.js';
+ var ProxyLogger = /** @class */ (function () {
+     function ProxyLogger(_provider, name, version, options) {
+         this._provider = _provider;
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/ProxyLoggerProvider.js b/node_modules/@opentelemetry/api-logs/build/esm/ProxyLoggerProvider.js
+index a8a178f..4117d5f 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/ProxyLoggerProvider.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/ProxyLoggerProvider.js
+@@ -13,8 +13,8 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { NOOP_LOGGER_PROVIDER } from './NoopLoggerProvider';
+-import { ProxyLogger } from './ProxyLogger';
++import { NOOP_LOGGER_PROVIDER } from './NoopLoggerProvider.js';
++import { ProxyLogger } from './ProxyLogger.js';
+ var ProxyLoggerProvider = /** @class */ (function () {
+     function ProxyLoggerProvider() {
+     }
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/api/logs.js b/node_modules/@opentelemetry/api-logs/build/esm/api/logs.js
+index 110e693..169cb6b 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/api/logs.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/api/logs.js
+@@ -13,9 +13,9 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { API_BACKWARDS_COMPATIBILITY_VERSION, GLOBAL_LOGS_API_KEY, _global, makeGetter, } from '../internal/global-utils';
+-import { NOOP_LOGGER_PROVIDER } from '../NoopLoggerProvider';
+-import { ProxyLoggerProvider } from '../ProxyLoggerProvider';
++import { API_BACKWARDS_COMPATIBILITY_VERSION, GLOBAL_LOGS_API_KEY, _global, makeGetter, } from '../internal/global-utils.js';
++import { NOOP_LOGGER_PROVIDER } from '../NoopLoggerProvider.js';
++import { ProxyLoggerProvider } from '../ProxyLoggerProvider.js';
+ var LogsAPI = /** @class */ (function () {
+     function LogsAPI() {
+         this._proxyLoggerProvider = new ProxyLoggerProvider();
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/index.js b/node_modules/@opentelemetry/api-logs/build/esm/index.js
+index 6f9f40c..b3e9073 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/index.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/index.js
+@@ -13,11 +13,11 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { SeverityNumber, } from './types/LogRecord';
+-export { NOOP_LOGGER, NoopLogger } from './NoopLogger';
+-export { NOOP_LOGGER_PROVIDER, NoopLoggerProvider } from './NoopLoggerProvider';
+-export { ProxyLogger } from './ProxyLogger';
+-export { ProxyLoggerProvider } from './ProxyLoggerProvider';
+-import { LogsAPI } from './api/logs';
++export { SeverityNumber, } from './types/LogRecord.js';
++export { NOOP_LOGGER, NoopLogger } from './NoopLogger.js';
++export { NOOP_LOGGER_PROVIDER, NoopLoggerProvider } from './NoopLoggerProvider.js';
++export { ProxyLogger } from './ProxyLogger.js';
++export { ProxyLoggerProvider } from './ProxyLoggerProvider.js';
++import { LogsAPI } from './api/logs.js';
+ export var logs = LogsAPI.getInstance();
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/internal/global-utils.js b/node_modules/@opentelemetry/api-logs/build/esm/internal/global-utils.js
+index 4f78e50..ad0b5b7 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/internal/global-utils.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/internal/global-utils.js
+@@ -13,7 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-import { _globalThis } from '../platform';
++import { _globalThis } from '../platform/index.js';
+ export var GLOBAL_LOGS_API_KEY = Symbol.for('io.opentelemetry.js.api.logs');
+ export var _global = _globalThis;
+ /**
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/platform/browser/index.js b/node_modules/@opentelemetry/api-logs/build/esm/platform/browser/index.js
+index f9dcfa0..f989641 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/platform/browser/index.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/platform/browser/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { _globalThis } from './globalThis';
++export { _globalThis } from './globalThis.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/platform/index.js b/node_modules/@opentelemetry/api-logs/build/esm/platform/index.js
+index 22de8ca..0356cc7 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/platform/index.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/platform/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { _globalThis } from './node';
++export { _globalThis } from './node/index.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+diff --git a/node_modules/@opentelemetry/api-logs/build/esm/platform/node/index.js b/node_modules/@opentelemetry/api-logs/build/esm/platform/node/index.js
+index f9dcfa0..f989641 100644
+--- a/node_modules/@opentelemetry/api-logs/build/esm/platform/node/index.js
++++ b/node_modules/@opentelemetry/api-logs/build/esm/platform/node/index.js
+@@ -13,5 +13,5 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
+-export { _globalThis } from './globalThis';
++export { _globalThis } from './globalThis.js';
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file

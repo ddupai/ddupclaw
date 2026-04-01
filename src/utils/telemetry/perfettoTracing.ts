@@ -1,3 +1,6 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 /**
  * Perfetto Tracing for Claude Code (Ant-only)
  *
@@ -22,7 +25,6 @@
  * 5. Open in ui.perfetto.dev to visualize
  */
 
-import { feature } from 'bun:bundle'
 import { mkdirSync, writeFileSync } from 'fs'
 import { mkdir, writeFile } from 'fs/promises'
 import { dirname, join } from 'path'

@@ -1,7 +1,7 @@
 // biome-ignore-all assist/source/organizeImports: ANT-ONLY import markers must not be reordered
 import { MODEL_ALIASES } from './aliases.js'
 import { isModelAllowed } from './modelAllowlist.js'
-import { getAPIProvider } from './providers.js'
+import { getAPIProvider, isOllamaMode } from './providers.js'
 import { sideQuery } from '../sideQuery.js'
 import {
   NotFoundError,
@@ -25,6 +25,11 @@ export async function validateModel(
   // Empty model is invalid
   if (!normalizedModel) {
     return { valid: false, error: 'Model name cannot be empty' }
+  }
+
+  // Ollama models are local — skip remote API validation entirely
+  if (isOllamaMode()) {
+    return { valid: true }
   }
 
   // Check against availableModels allowlist before any API call

@@ -1,8 +1,10 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 /**
  * Session cache clearing utilities.
  * This module is imported at startup by main.tsx, so keep imports minimal.
  */
-import { feature } from 'bun:bundle'
 import {
   clearInvokedSkills,
   setLastEmittedDate,

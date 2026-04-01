@@ -1756,3 +1756,9 @@ export function setPromptId(id: string | null): void {
   STATE.promptId = id
 }
 
+
+// Stub for feature-gated function
+export function isReplBridgeActive(): boolean {
+  return false
+}
+

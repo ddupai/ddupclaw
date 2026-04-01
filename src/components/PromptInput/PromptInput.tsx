@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle';
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import chalk from 'chalk';
 import * as path from 'path';
 import * as React from 'react';

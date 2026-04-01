@@ -1,5 +1,5 @@
 import type { AnyValueMap, Logger, logs } from '@opentelemetry/api-logs'
-import { resourceFromAttributes } from '@opentelemetry/resources'
+import { resourceFromAttributes } from '../../adapters/opentelemetry/index.js'
 import {
   BatchLogRecordProcessor,
   LoggerProvider,
@@ -7,7 +7,7 @@ import {
 import {
   ATTR_SERVICE_NAME,
   ATTR_SERVICE_VERSION,
-} from '@opentelemetry/semantic-conventions'
+} from 'src/adapters/opentelemetry/semantic-conventions.js'
 import { randomUUID } from 'crypto'
 import { isEqual } from 'lodash-es'
 import { getOrCreateUserID } from '../../utils/config.js'
@@ -342,7 +342,7 @@ export function initialize1PEventLogging(): void {
   const platform = getPlatform()
   const attributes: Record<string, string> = {
     [ATTR_SERVICE_NAME]: 'claude-code',
-    [ATTR_SERVICE_VERSION]: MACRO.VERSION,
+    [ATTR_SERVICE_VERSION]: '2.1.88',
   }
 
   // Add WSL-specific attributes if running on WSL
@@ -384,7 +384,7 @@ export function initialize1PEventLogging(): void {
   // separate and used for customer telemetry.
   firstPartyEventLogger = firstPartyEventLoggerProvider.getLogger(
     'com.anthropic.claude_code.events',
-    MACRO.VERSION,
+    '2.1.88',
   )
 }
 

@@ -1,3 +1,6 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 /**
  * Prompt templates for the background memory extraction agent.
  *
@@ -9,7 +12,6 @@
  * overlap the system prompt's harmlessly.
  */
 
-import { feature } from 'bun:bundle'
 import {
   MEMORY_FRONTMATTER_EXAMPLE,
   TYPES_SECTION_COMBINED,

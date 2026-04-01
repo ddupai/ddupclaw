@@ -1,3 +1,6 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import type {
   BetaContentBlock,
   BetaContentBlockParam,
@@ -106,7 +109,6 @@ const autoModeStateModule = feature('TRANSCRIPT_CLASSIFIER')
   ? (require('../../utils/permissions/autoModeState.js') as typeof import('../../utils/permissions/autoModeState.js'))
   : null
 
-import { feature } from 'bun:bundle'
 import type { ClientOptions } from '@anthropic-ai/sdk'
 import {
   APIConnectionTimeoutError,
@@ -2821,10 +2823,10 @@ async function* queryModel(
       const fallbackUsage = fallbackMessage.message.usage
       usage = updateUsage(EMPTY_USAGE, fallbackUsage)
       stopReason = fallbackMessage.message.stop_reason
-      const fallbackCost = calculateUSDCost(resolvedModel, fallbackUsage)
+      const fallbackCost = calculateUSDCost(resolvedModel, usage)
       costUSD += addToTotalSessionCost(
         fallbackCost,
-        fallbackUsage,
+        usage,
         options.model,
       )
     }

@@ -1,0 +1,62 @@
+diff --git a/node_modules/jsonc-parser/lib/esm/impl/edit.js b/node_modules/jsonc-parser/lib/esm/impl/edit.js
+index 4114d52..3a838e7 100644
+--- a/node_modules/jsonc-parser/lib/esm/impl/edit.js
++++ b/node_modules/jsonc-parser/lib/esm/impl/edit.js
+@@ -3,8 +3,8 @@
+  *  Licensed under the MIT License. See License.txt in the project root for license information.
+  *--------------------------------------------------------------------------------------------*/
+ 'use strict';
+-import { format, isEOL } from './format';
+-import { parseTree, findNodeAtLocation } from './parser';
++import { format, isEOL } from './format.js';
++import { parseTree, findNodeAtLocation } from './parser.js';
+ export function removeProperty(text, path, options) {
+     return setProperty(text, path, void 0, options);
+ }
+diff --git a/node_modules/jsonc-parser/lib/esm/impl/format.js b/node_modules/jsonc-parser/lib/esm/impl/format.js
+index 8663a1f..67580b7 100644
+--- a/node_modules/jsonc-parser/lib/esm/impl/format.js
++++ b/node_modules/jsonc-parser/lib/esm/impl/format.js
+@@ -3,8 +3,8 @@
+  *  Licensed under the MIT License. See License.txt in the project root for license information.
+  *--------------------------------------------------------------------------------------------*/
+ 'use strict';
+-import { createScanner } from './scanner';
+-import { cachedSpaces, cachedBreakLinesWithSpaces, supportedEols } from './string-intern';
++import { createScanner } from './scanner.js';
++import { cachedSpaces, cachedBreakLinesWithSpaces, supportedEols } from './string-intern.js';
+ export function format(documentText, range, options) {
+     let initialIndentLevel;
+     let formatText;
+diff --git a/node_modules/jsonc-parser/lib/esm/impl/parser.js b/node_modules/jsonc-parser/lib/esm/impl/parser.js
+index 6ebb947..a533a97 100644
+--- a/node_modules/jsonc-parser/lib/esm/impl/parser.js
++++ b/node_modules/jsonc-parser/lib/esm/impl/parser.js
+@@ -3,7 +3,7 @@
+  *  Licensed under the MIT License. See License.txt in the project root for license information.
+  *--------------------------------------------------------------------------------------------*/
+ 'use strict';
+-import { createScanner } from './scanner';
++import { createScanner } from './scanner.js';
+ var ParseOptions;
+ (function (ParseOptions) {
+     ParseOptions.DEFAULT = {
+diff --git a/node_modules/jsonc-parser/lib/esm/main.js b/node_modules/jsonc-parser/lib/esm/main.js
+index 18e3cb7..f3926c6 100644
+--- a/node_modules/jsonc-parser/lib/esm/main.js
++++ b/node_modules/jsonc-parser/lib/esm/main.js
+@@ -3,10 +3,10 @@
+  *  Licensed under the MIT License. See License.txt in the project root for license information.
+  *--------------------------------------------------------------------------------------------*/
+ 'use strict';
+-import * as formatter from './impl/format';
+-import * as edit from './impl/edit';
+-import * as scanner from './impl/scanner';
+-import * as parser from './impl/parser';
++import * as formatter from './impl/format.js';
++import * as edit from './impl/edit.js';
++import * as scanner from './impl/scanner.js';
++import * as parser from './impl/parser.js';
+ /**
+  * Creates a JSON scanner on the given text.
+  * If ignoreTrivia is set, whitespaces or comments are ignored.

@@ -1,6 +1,8 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 /* eslint-disable custom-rules/no-process-exit */
 
-import { feature } from 'bun:bundle'
 import chalk from 'chalk'
 import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
@@ -387,9 +389,7 @@ export async function setup(
     const { hasReleaseNotes } = await checkForReleaseNotes(
       getGlobalConfig().lastReleaseNotesSeen,
     )
-    if (hasReleaseNotes) {
-      await getRecentActivity()
-    }
+    await getRecentActivity()
   }
 
   // If permission mode is set to bypass, verify we're in a safe environment

@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle';
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import type { ToolResultBlockParam } from '@anthropic-ai/sdk/resources/index.mjs';
 import { copyFile, stat as fsStat, truncate as fsTruncate, link } from 'fs/promises';
 import * as React from 'react';
@@ -707,7 +709,7 @@ export const BashTool = buildTool({
       }
 
       // Annotate output with sandbox violations if any (stderr is in stdout)
-      const outputWithSbFailures = SandboxManager.annotateStderrWithSandboxFailures(input.command, result.stdout || '');
+      const outputWithSbFailures = typeof SandboxManager.annotateStderrWithSandboxFailures === 'function' ? SandboxManager.annotateStderrWithSandboxFailures(input.command, result.stdout || '') : (result.stdout || '');
       if (result.preSpawnError) {
         throw new Error(result.preSpawnError);
       }

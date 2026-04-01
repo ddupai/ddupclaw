@@ -152,15 +152,18 @@ for (let round = 1; round <= MAX_ROUNDS; round++) {
       '--bundle',
       '--platform=node',
       '--target=node18',
+      "--alias:src=./build-src/src",
+
       '--format=esm',
       `--outfile="${OUT_FILE}"`,
-      `--banner:js=$'#!/usr/bin/env node\\n// Claude Code v${VERSION} (built from source)\\n// Copyright (c) Anthropic PBC. All rights reserved.\\n'`,
+      `--banner:js=$'// Claude Code v${VERSION} (built from source)\\n// Copyright (c) Anthropic PBC. All rights reserved.\\n'`,
       '--packages=external',
       '--external:bun:*',
       '--allow-overwrite',
       '--log-level=error',
       '--log-limit=0',
       '--sourcemap',
+      '--loader:.md=text',
     ].join(' '), {
       cwd: ROOT,
       stdio: ['pipe', 'pipe', 'pipe'],
@@ -219,7 +222,7 @@ for (let round = 1; round <= MAX_ROUNDS; round++) {
         if (!await exists(p)) {
           const name = cleanMod.split('/').pop().replace(/\.[tj]sx?$/, '')
           const safeName = name.replace(/[^a-zA-Z0-9_$]/g, '_') || 'stub'
-          await writeFile(p, `// Auto-generated stub\nexport default function ${safeName}() {}\nexport const ${safeName} = () => {}\n`, 'utf8')
+          await writeFile(p, `// Auto-generated stub\nexport default function ${safeName}() {}\n`, 'utf8')
           stubCount++
         }
       }

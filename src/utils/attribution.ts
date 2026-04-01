@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { stat } from 'fs/promises'
 import { getClientType } from '../bootstrap/state.js'
 import {

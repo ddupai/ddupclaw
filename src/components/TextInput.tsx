@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle';
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import chalk from 'chalk';
 import React, { useMemo, useRef } from 'react';
 import { useVoiceState } from '../context/voice.js';

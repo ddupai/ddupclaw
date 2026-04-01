@@ -1,4 +1,6 @@
-import { feature } from 'bun:bundle'
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 import { extname, isAbsolute, resolve } from 'path'
 import {
   fileHistoryEnabled,

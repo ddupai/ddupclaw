@@ -1,9 +1,11 @@
+// feature() replaced with false at build time
+const feature = (_name) => false;
+
 /**
  * Tracks which tool uses were auto-approved by classifiers.
  * Populated from useCanUseTool.ts and permissions.ts, read from UserToolSuccessMessage.tsx.
  */
 
-import { feature } from 'bun:bundle'
 import { createSignal } from './signal.js'
 
 type ClassifierApproval = {
